@@ -3,8 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0e12">
-<title>FreeMind AI — Multi-model chat</title>
+<meta name="theme-color" content="#07110f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="dark">
+<title>FreeMind AI — Android Edition</title>
 <style>
 :root{color-scheme:dark;--bg:#0b0e12;--panel:#121820;--panel2:#171f29;--line:#273340;--text:#edf3f8;--muted:#8fa0b2;--accent:#8de0c0;--danger:#ff9b9b}
 *{box-sizing:border-box}
@@ -97,6 +101,88 @@ main{display:flex;flex-direction:column;min-width:0;min-height:100vh}
   .topbar-left{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* FreeMind Android Edition — visual refresh and touch-first compatibility layer */
+:root{color-scheme:dark;--bg:#07110f;--panel:#0d1b18;--panel2:#122620;--line:#24443b;--text:#f1fbf7;--muted:#9ab8ad;--accent:#8cf5c7;--danger:#ff9d9d;--glow:rgba(73,231,170,.16)}
+html{min-height:100%;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;overscroll-behavior-y:contain}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% -15%,rgba(49,159,118,.28),transparent 48%),radial-gradient(ellipse at 100% 35%,rgba(22,94,77,.13),transparent 35%),var(--bg);-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+button,input,select,textarea{font-family:inherit;font-size:16px;touch-action:manipulation}
+button{min-height:44px;border-radius:14px;background:linear-gradient(180deg,#19352c,#10251f);border-color:#2a5144;box-shadow:0 3px 10px #0002;transition:transform .15s ease,border-color .15s ease,filter .15s ease}
+button:active{transform:scale(.98);filter:brightness(1.12)}
+button.primary{background:linear-gradient(135deg,#a0ffd8,#62e7b0);color:#062017;border-color:#9affd5;box-shadow:0 5px 22px rgba(74,231,170,.18)}
+.app{min-height:100vh;min-height:100dvh;grid-template-columns:300px minmax(0,1fr)}
+.sidebar{background:linear-gradient(180deg,#0b1915,#08120f);border-color:#1e3a31;box-shadow:16px 0 50px #0002}
+.brand{gap:12px}.brand h1{font-size:19px;letter-spacing:-.4px}.brand p{letter-spacing:1.8px;color:#85a99a}
+.logo{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#a1ffdb,#4cd99f);box-shadow:0 0 28px rgba(88,240,177,.18);color:#062219}
+.section-label{color:#86d8b5;letter-spacing:1.7px}
+.field label{font-size:13px;color:#c1d8cd}
+.field input,.field select,.field textarea,.composer textarea{background:#091511;border:1px solid #29463b;border-radius:13px;padding:12px 13px;min-height:46px}
+.field input:focus,.field select:focus,.field textarea:focus,.composer textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(140,245,199,.10)}
+.hint{font-size:12px;line-height:1.55}
+.side-actions{gap:8px}.side-actions button{font-size:13px;min-height:44px}
+main{min-height:100vh;min-height:100dvh}
+.topbar{min-height:68px;border-color:#1d3a30;background:rgba(7,17,15,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.topbar-title{font-size:15px;letter-spacing:-.2px}
+.status{color:#9cf7cf;font-weight:650}.dot{box-shadow:0 0 0 4px rgba(140,245,199,.1),0 0 12px var(--accent)}
+.menu-toggle{display:inline-flex;border-radius:14px;min-width:46px;min-height:46px;font-size:20px}
+.content{width:min(900px,100%);padding:clamp(18px,3vw,34px) clamp(14px,3vw,32px) calc(22px + env(safe-area-inset-bottom))}
+.notice{border-color:#315748;background:linear-gradient(135deg,rgba(21,60,45,.86),rgba(16,35,29,.92));color:#c8f7df;border-radius:15px;padding:12px 14px;line-height:1.55}
+.welcome{margin:auto 0 28px;padding:28px 0 12px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #2b5947;background:#10281f;padding:7px 10px;border-radius:999px;letter-spacing:1.35px;font-size:10px}
+.eyebrow:before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent)}
+.welcome h2{font-size:clamp(34px,5.6vw,56px);line-height:1.03;letter-spacing:-2px;margin:18px 0 14px}
+.welcome h2 span{background:linear-gradient(90deg,#a7ffdc,#5ee5b1 65%,#c1ffe7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome p{font-size:15px;line-height:1.7;color:#a8c4b8;max-width:520px}
+.quick-grid{gap:10px;margin-top:24px}
+.quick{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(20,42,34,.96),rgba(10,25,20,.96));border:1px solid #28483b;padding:16px;border-radius:17px;font-size:13px;min-height:100px;box-shadow:0 8px 25px #0002}
+.quick:after{content:"↗";position:absolute;right:12px;top:9px;color:#76d8ad;font-size:15px;opacity:.8}
+.quick strong{font-size:14px;letter-spacing:-.2px;margin-bottom:7px}.quick span{display:block;line-height:1.45;color:#9ab9aa}
+.messages{gap:22px;margin-bottom:18px}
+.message{gap:12px;align-items:flex-start}
+.avatar{width:36px;height:36px;border-radius:13px;background:linear-gradient(145deg,#214d3c,#10281f);border:1px solid #32684f;color:#a6ffda;font-size:11px;box-shadow:0 5px 18px #0002}
+.message.user .avatar{background:linear-gradient(145deg,#253b4b,#15232d);border-color:#38596d;color:#d7edff}
+.msg-head{font-size:13px;margin:2px 0 8px}.msg-head small{font-size:11px;background:#12251e;border:1px solid #254437;border-radius:999px;padding:3px 7px}
+.msg-text{font-size:15px;line-height:1.75;color:#e0eee7}
+.msg-text pre{background:#06100c;border:1px solid #234337;border-radius:13px;padding:14px;line-height:1.6}
+.composer-wrap{position:sticky;bottom:0;padding:18px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(7,17,15,.97) 20%);z-index:8}
+.composer{background:rgba(13,29,23,.97);border:1px solid #315747;border-radius:22px;padding:10px;box-shadow:0 12px 42px #0006,0 0 0 1px rgba(140,245,199,.025);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.composer textarea{min-height:58px;max-height:180px;padding:12px 10px;line-height:1.5;color:var(--text);resize:vertical}
+.composer textarea::placeholder,.field input::placeholder,.field textarea::placeholder{color:#6f9081}
+.composer-foot{gap:8px;padding:5px 3px 2px}.composer-foot span{font-size:11px;line-height:1.4}.right-actions{gap:7px}.right-actions button{min-height:42px}
+#sendBtn{min-width:88px}
+.toast{bottom:calc(18px + env(safe-area-inset-bottom));background:#b8ffdf;color:#062319;border-radius:999px;box-shadow:0 8px 35px #0008;padding:12px 18px}
+.sidebar-backdrop{background:rgba(0,0,0,.68);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+@media(min-width:761px){.sidebar{position:sticky;top:0;height:100dvh;overflow-y:auto}.content{min-height:calc(100dvh - 68px)}}
+@media(max-width:760px){
+  .app{display:block;min-height:100dvh}
+  .sidebar{width:min(90vw,390px);max-width:100%;padding:calc(16px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));border-radius:0 24px 24px 0;box-shadow:18px 0 60px #0008}
+  .topbar{min-height:calc(60px + env(safe-area-inset-top));padding:calc(7px + env(safe-area-inset-top)) 13px 8px;top:0}
+  .topbar-title{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .content{width:100%;max-width:680px;margin:0 auto;padding:17px 14px calc(18px + env(safe-area-inset-bottom))}
+  .welcome{margin:10px 0 22px;padding-top:18px}
+  .welcome h2{font-size:clamp(36px,10vw,50px);letter-spacing:-1.5px}
+  .welcome p{font-size:14px;line-height:1.65}
+  .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:20px}
+  .quick{padding:14px 12px;min-height:108px;border-radius:16px}
+  .quick strong{font-size:13px;padding-right:12px}.quick span{font-size:12px}
+  .composer-wrap{padding-top:12px}
+  .composer{border-radius:20px}
+  .composer-foot{align-items:center;flex-wrap:wrap}
+  .composer-foot span{max-width:100%;flex:1 1 100%}
+  .right-actions{width:100%;justify-content:space-between}
+  .right-actions button{flex:1}
+  .notice{font-size:12px}
+}
+@media(max-width:360px){
+ .quick-grid{grid-template-columns:1fr}
+ .welcome h2{font-size:34px}
+ .topbar-left{gap:7px}
+ .status{max-width:100px;overflow:hidden;text-overflow:ellipsis}
+ .composer-foot span{font-size:10px}
+}
+@media(hover:none){button:hover{border-color:inherit}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
@@ -131,22 +217,22 @@ main{display:flex;flex-direction:column;min-width:0;min-height:100vh}
     <button id="addMemory" class="primary" style="width:100%" type="button">+ Save memory note</button>
     <div id="memoryList" style="margin-top:9px"></div>
   </section>
-  <div class="side-bottom">Standalone HTML · Bring your own API key<br>Model access depends on provider policy.</div>
+  <div class="side-bottom">ANDROID-FIRST WEB APP · Bring your own API key<br>Model access and free tiers depend on provider policy.</div>
 </aside>
 <main>
   <header class="topbar">
     <div class="topbar-left">
       <button id="sidebarToggle" class="menu-toggle" type="button" aria-label="Open workspace sidebar" aria-expanded="false" aria-controls="sidebar">☰</button>
-      <div class="topbar-title">New conversation <span style="color:var(--muted);font-weight:400">/ Chat</span></div>
+      <div class="topbar-title">FreeMind <span style="color:var(--muted);font-weight:400">· Android workspace</span></div>
     </div>
     <div class="status"><span class="dot"></span><span id="connectionStatus">Local workspace ready</span></div>
   </header>
   <div class="content">
-    <div class="notice">Connect using your own OpenRouter key to send messages. This standalone file cannot grant access to paid models or bypass provider limits. Free model availability and rate limits can change.</div>
+    <div class="notice" id="platformNotice">Android-first experience · For best results, open in Chrome on Android and use portrait mode. Connect using your own OpenRouter key to send messages. This standalone file cannot grant access to paid models or bypass provider limits. Free model availability and rate limits can change.</div>
     <section class="welcome" id="welcome">
-      <div class="eyebrow">YOUR MODELS. YOUR CONTEXT.</div>
-      <h2>One workspace.<br><span>Many minds.</span></h2>
-      <p>Switch between available free models, carry portable memory notes across chats, and keep your setup in a single HTML file.</p>
+      <div class="eyebrow">ANDROID EDITION · YOUR MODELS, YOUR CONTEXT</div>
+      <h2>Your AI.<br><span>Your way.</span></h2>
+      <p>A mobile-first AI workspace built for Android. Explore available models, carry your own memory, and keep your tools in one place.</p>
       <div class="quick-grid">
         <button class="quick" type="button" data-prompt="Compare the strengths and weaknesses of several free AI models for coding, writing, and reasoning."><strong>⌘ Compare models</strong><span>Map trade-offs for a task</span></button>
         <button class="quick" type="button" data-prompt="Help me plan a small project. Ask only the most important questions first."><strong>↗ Plan a project</strong><span>Turn an idea into steps</span></button>
@@ -156,7 +242,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:100vh}
     <div class="messages" id="messages" aria-live="polite"></div>
     <div class="composer-wrap">
       <div class="composer">
-        <textarea id="prompt" aria-label="Message FreeMind AI" placeholder="Message FreeMind AI… (Enter to send, Shift+Enter for new line)"></textarea>
+        <textarea id="prompt" aria-label="Message FreeMind AI" placeholder="Ask FreeMind anything…"></textarea>
         <div class="composer-foot"><span id="composerHint">Memory notes are added to the prompt context.</span><div class="right-actions"><button id="clearChat" type="button">Clear chat</button><button class="primary" id="sendBtn" type="button">Send ↑</button></div></div>
       </div>
     </div>
@@ -353,6 +439,16 @@ main{display:flex;flex-direction:column;min-width:0;min-height:100vh}
     } catch (err) { showToast('Could not load models: ' + (err?.message || 'Unknown error')); }
     finally { button.disabled = false; button.textContent = '↻ Load current free models'; }
   });
+  // Android keyboard compatibility: keep the composer visible when the virtual keyboard opens.
+  const promptBox = $('prompt');
+  promptBox.addEventListener('focus', () => {
+    window.setTimeout(() => promptBox.scrollIntoView({behavior:'smooth', block:'nearest'}), 180);
+  });
+  // Clearly identify the target platform without blocking desktop-based testing.
+  const ua = navigator.userAgent || '';
+  if (!/Android/i.test(ua)) {
+    $('platformNotice').textContent = 'Android-first experience · This preview remains usable for testing, but the layout is optimized for Chrome on Android. Connect using your own OpenRouter key to send messages. Free model availability and rate limits can change.';
+  }
   renderMemory();
 })();
 </script>
