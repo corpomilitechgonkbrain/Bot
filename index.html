@@ -68,29 +68,12 @@ button.primary{background:#3f51b5!important;color:#fff!important;border-color:#3
 .toast{background:#263238!important;color:#fff!important;border-radius:3px!important;box-shadow:0 3px 8px #0003!important}
 @media(max-width:760px){.app{display:block!important}.sidebar{width:min(88vw,350px)!important;padding:12px 10px calc(18px + env(safe-area-inset-bottom))!important;gap:11px!important}.topbar{min-height:46px!important;padding:5px 9px!important}.content{padding:12px 10px calc(14px + env(safe-area-inset-bottom))!important}.welcome h2{font-size:27px!important}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.quick{padding:8px!important}.composer-wrap{padding-top:8px!important}.right-actions{gap:5px!important}.right-actions button{padding:6px 8px!important;min-height:34px!important}.model-rank-list{max-height:230px}}
 @media(max-width:360px){.quick-grid{grid-template-columns:1fr!important}.content{padding-left:8px!important;padding-right:8px!important}}
-</style></head><body class="locked"><div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><section class="lock-card"><div class="lock-brand"><div class="lock-logo">✳</div><div><strong>FreeMind AI</strong><small>Android Edition · Secure launch</small></div></div><div class="lock-kicker">Your models. Your control.</div><h1 id="lockTitle">Unlock your<br><span>AI workspace.</span></h1><p class="lock-copy">Enter your own OpenRouter API key to unlock FreeMind AI. The key is checked with OpenRouter, used for your requests, and kept only in this page's memory—not saved to local storage.</p><form id="unlockForm"><div class="lock-field"><label for="unlockKey">OpenRouter API key</label><input id="unlockKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-or-v1-…" required></div><button id="unlockBtn" class="primary" type="submit">Unlock FreeMind AI ↗</button><div id="lockStatus" class="lock-status" role="status" aria-live="polite">Connection is checked securely through the OpenRouter models endpoint.</div></form><div class="lock-foot"><strong>Privacy note:</strong> This standalone HTML sends your key directly from your browser to OpenRouter when checking access and making requests. For a public website, a secure backend proxy is safer. Free model availability and usage limits are controlled by providers.</div></section></div><div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div><div class="app" id="workspaceApp" aria-hidden="true"><aside class="sidebar" id="sidebar" aria-label="Workspace settings"><div class="brand"><div class="logo">✳</div><div><h1>FreeMind AI</h1><p>Multi-model workspace</p></div></div><section><p class="section-label">Model router</p><div class="field"><label for="modelSelect">Choose a free model</label><p class="hint">Starter list included. Unlock with your key and tap “Load current free models” to fetch the latest available free catalog.</p><select id="modelSelect"><option value="openrouter/free">OpenRouter: Auto Free Model</option><option value="meta-llama/llama-3.3-70b-instruct:free">Llama 3.3 70B · Free</option><option value="meta-llama/llama-3.1-8b-instruct:free">Llama 3.1 8B · Free</option><option value="meta-llama/llama-3.2-3b-instruct:free">Llama 3.2 3B · Free</option><option value="google/gemma-3-27b-it:free">Gemma 3 27B · Free</option><option value="google/gemma-3-12b-it:free">Gemma 3 12B · Free</option><option value="google/gemma-3-4b-it:free">Gemma 3 4B · Free</option><option value="deepseek/deepseek-r1:free">DeepSeek R1 · Free</option><option value="deepseek/deepseek-r1-0528:free">DeepSeek R1 0528 · Free</option><option value="deepseek/deepseek-chat-v3-0324:free">DeepSeek Chat V3 0324 · Free</option><option value="qwen/qwen3-30b-a3b:free">Qwen3 30B A3B · Free</option><option value="qwen/qwen3-8b:free">Qwen3 8B · Free</option><option value="qwen/qwen3-4b:free">Qwen3 4B · Free</option><option value="qwen/qwen2.5-vl-7b-instruct:free">Qwen2.5 VL 7B · Free</option><option value="mistralai/mistral-small-3.1-24b-instruct:free">Mistral Small 3.1 24B · Free</option><option value="mistralai/mistral-nemo:free">Mistral Nemo · Free</option><option value="microsoft/phi-4:free">Phi-4 · Free</option><option value="nousresearch/hermes-3-llama-3.1-405b:free">Hermes 3 Llama 405B · Free</option><option value="custom">Custom model ID…</option></select></div><div class="field hidden" id="customModelWrap"><label for="customModel">Provider model ID</label><input id="customModel" placeholder="provider/model:free" autocomplete="off"></div><div class="field"><label for="apiKey">OpenRouter API key</label><input id="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter your replacement key"></div><p class="hint">The key is kept only in this page's memory and is not saved by this app. Never share it or commit it to a repository. Browser-based apps can expose keys during use; a backend proxy is safer.</p><div class="field" style="margin-top:12px"><button id="refreshModels" type="button">↻ Scan free model catalog</button></div><section class="model-rank-panel" aria-labelledby="rankTitle"><p class="section-label" id="rankTitle">Model ladder · low → high</p><p class="hint">Estimated capability tiers, not benchmark scores. Live scan checks which :free models OpenRouter currently lists.</p><div id="modelScanStatus" class="scan-status" role="status" aria-live="polite">Preset list · scan to refresh availability</div><ol id="modelRankList" class="model-rank-list"></ol></section><div class="field"><label for="temperature">Creativity <span id="tempValue">0.7</span></label><input id="temperature" type="range" min="0" max="1.5" step=".1" value=".7"></div></section><section><p class="section-label">Portable memory</p><div class="side-actions"><button id="importBtn" type="button">↑ Import memory</button><button id="exportBtn" type="button">↓ Export memory</button></div><input id="memoryFile" class="hidden" type="file" accept=".json,application/json"><div class="memory-count"><span>Saved memory notes</span><strong id="memoryCount">0</strong></div><p class="hint">Import a JSON memory file or export notes to move them between models. Notes are kept locally in this browser session.</p><div class="field" style="margin-top:12px"><label for="memoryInput">Add a memory note</label><textarea id="memoryInput" rows="2" placeholder="Preferences, project context, facts to remember…"></textarea></div><button id="addMemory" class="primary" style="width:100%" type="button">+ Save memory note</button><div id="memoryList" style="margin-top:9px"></div></section><div class="side-bottom">ANDROID-FIRST WEB APP · Bring your own API key<br>Model access and free tiers depend on provider policy.</div></aside><main><header class="topbar"><div class="topbar-left"><button id="sidebarToggle" class="menu-toggle" type="button" aria-label="Open workspace sidebar" aria-expanded="false" aria-controls="sidebar">☰</button><div class="topbar-title">FreeMind <span style="color:var(--muted);font-weight:400">· Android workspace</span></div></div><div class="status"><span class="dot"></span><span id="connectionStatus">Local workspace ready</span></div></header><div class="content"><div class="notice" id="platformNotice">Android-first experience · For best results, open in Chrome on Android and use portrait mode. Connect using your own OpenRouter key to send messages. This standalone file cannot grant access to paid models or bypass provider limits. Free model availability and rate limits can change.</div><section class="welcome" id="welcome"><div class="eyebrow">ANDROID EDITION · YOUR MODELS, YOUR CONTEXT</div><h2>Your AI.<br><span>Your way.</span></h2><p>A roomy, tablet-style workspace tuned for Android phones. Explore available models, carry your own memory, and keep your tools in one place.</p><div class="quick-grid"><button class="quick" type="button" data-prompt="Compare the strengths and weaknesses of several free AI models for coding, writing, and reasoning."><strong>⌘ Compare models</strong><span>Map trade-offs for a task</span></button><button class="quick" type="button" data-prompt="Help me plan a small project. Ask only the most important questions first."><strong>↗ Plan a project</strong><span>Turn an idea into steps</span></button><button class="quick" type="button" data-prompt="Explain this topic clearly, then give a practical example: "><strong>✳ Learn something</strong><span>Clear explanation + example</span></button></div></section><div class="messages" id="messages" aria-live="polite"></div><div class="composer-wrap"><div class="composer"><textarea id="prompt" aria-label="Message FreeMind AI" placeholder="Ask FreeMind anything…"></textarea><div class="composer-foot"><span id="composerHint">Memory notes are added to the prompt context.</span><div class="right-actions"><button id="clearChat" type="button">Clear chat</button><button class="primary" id="sendBtn" type="button">Send ↑</button></div></div></div></div></div></main></div><div id="toast" class="toast hidden" role="status" aria-live="polite"></div><script>(() => {
+</style></head><body class="locked"><div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><section class="lock-card"><div class="lock-brand"><div class="lock-logo">✳</div><div><strong>FreeMind AI</strong><small>Android Edition · Secure launch</small></div></div><div class="lock-kicker">Your models. Your control.</div><h1 id="lockTitle">Unlock your<br><span>AI workspace.</span></h1><p class="lock-copy">Enter your own OpenRouter API key to unlock FreeMind AI. The key is checked with OpenRouter, used for your requests, and kept only in this page's memory—not saved to local storage.</p><form id="unlockForm"><div class="lock-field"><label for="unlockKey">OpenRouter API key</label><input id="unlockKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-or-v1-…" required></div><button id="unlockBtn" class="primary" type="submit">Unlock FreeMind AI ↗</button><div id="lockStatus" class="lock-status" role="status" aria-live="polite">Connection is checked securely through the OpenRouter models endpoint.</div></form><div class="lock-foot"><strong>Privacy note:</strong> This standalone HTML sends your key directly from your browser to OpenRouter when checking access and making requests. For a public website, a secure backend proxy is safer. Free model availability and usage limits are controlled by providers.</div></section></div><div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div><div class="app" id="workspaceApp" aria-hidden="true"><aside class="sidebar" id="sidebar" aria-label="Workspace settings"><div class="brand"><div class="logo">✳</div><div><h1>FreeMind AI</h1><p>Multi-model workspace</p></div></div><section><p class="section-label">Model router</p><div class="field"><label for="modelSelect">Choose a free model</label><p class="hint">Only live-verified free model IDs are listed after scanning. Before scanning, use the OpenRouter automatic free router.</p><select id="modelSelect"><option value="openrouter/free">00 · AUTO · OpenRouter Free Router</option></select></div><div class="field"><label for="apiKey">OpenRouter API key</label><input id="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter your replacement key"></div><p class="hint">The key is kept only in this page's memory and is not saved by this app. Never share it or commit it to a repository. Browser-based apps can expose keys during use; a backend proxy is safer.</p><div class="field" style="margin-top:12px"><button id="refreshModels" type="button">↻ Scan & verify free models</button></div><section class="model-rank-panel" aria-labelledby="rankTitle"><p class="section-label" id="rankTitle">Model ladder · low → high</p><p class="hint">Estimated capability tiers, not benchmark scores. Live scan checks which :free models OpenRouter currently lists.</p><div id="modelScanStatus" class="scan-status" role="status" aria-live="polite">Scan to load currently listed free models</div><ol id="modelRankList" class="model-rank-list"></ol></section><div class="field"><label for="temperature">Creativity <span id="tempValue">0.7</span></label><input id="temperature" type="range" min="0" max="1.5" step=".1" value=".7"></div></section><section><p class="section-label">Portable memory</p><div class="side-actions"><button id="importBtn" type="button">↑ Import memory</button><button id="exportBtn" type="button">↓ Export memory</button></div><input id="memoryFile" class="hidden" type="file" accept=".json,application/json"><div class="memory-count"><span>Saved memory notes</span><strong id="memoryCount">0</strong></div><p class="hint">Import a JSON memory file or export notes to move them between models. Notes are kept locally in this browser session.</p><div class="field" style="margin-top:12px"><label for="memoryInput">Add a memory note</label><textarea id="memoryInput" rows="2" placeholder="Preferences, project context, facts to remember…"></textarea></div><button id="addMemory" class="primary" style="width:100%" type="button">+ Save memory note</button><div id="memoryList" style="margin-top:9px"></div></section><div class="side-bottom">ANDROID-FIRST WEB APP · Bring your own API key<br>Model access and free tiers depend on provider policy.</div></aside><main><header class="topbar"><div class="topbar-left"><button id="sidebarToggle" class="menu-toggle" type="button" aria-label="Open workspace sidebar" aria-expanded="false" aria-controls="sidebar">☰</button><div class="topbar-title">FreeMind <span style="color:var(--muted);font-weight:400">· Android workspace</span></div></div><div class="status"><span class="dot"></span><span id="connectionStatus">Local workspace ready</span></div></header><div class="content"><div class="notice" id="platformNotice">Android-first experience · For best results, open in Chrome on Android and use portrait mode. Connect using your own OpenRouter key to send messages. This standalone file cannot grant access to paid models or bypass provider limits. Only catalog-listed free variants are selectable after scanning. Availability and rate limits can change.</div><section class="welcome" id="welcome"><div class="eyebrow">ANDROID EDITION · YOUR MODELS, YOUR CONTEXT</div><h2>Your AI.<br><span>Your way.</span></h2><p>A roomy, tablet-style workspace tuned for Android phones. Explore available models, carry your own memory, and keep your tools in one place.</p><div class="quick-grid"><button class="quick" type="button" data-prompt="Compare the strengths and weaknesses of several free AI models for coding, writing, and reasoning."><strong>⌘ Compare models</strong><span>Map trade-offs for a task</span></button><button class="quick" type="button" data-prompt="Help me plan a small project. Ask only the most important questions first."><strong>↗ Plan a project</strong><span>Turn an idea into steps</span></button><button class="quick" type="button" data-prompt="Explain this topic clearly, then give a practical example: "><strong>✳ Learn something</strong><span>Clear explanation + example</span></button></div></section><div class="messages" id="messages" aria-live="polite"></div><div class="composer-wrap"><div class="composer"><textarea id="prompt" aria-label="Message FreeMind AI" placeholder="Ask FreeMind anything…"></textarea><div class="composer-foot"><span id="composerHint">Memory notes are added to the prompt context.</span><div class="right-actions"><button id="clearChat" type="button">Clear chat</button><button class="primary" id="sendBtn" type="button">Send ↑</button></div></div></div></div></div></main></div><div id="toast" class="toast hidden" role="status" aria-live="polite"></div><script>(() => {
 'use strict';
 const $ = id => document.getElementById(id);
-const FREE_MODELS = [
-{id:'openrouter/free', name:'OpenRouter: Auto Free Model'},
-{id:'meta-llama/llama-3.3-70b-instruct:free', name:'Llama 3.3 70B · Free'},
-{id:'meta-llama/llama-3.1-8b-instruct:free', name:'Llama 3.1 8B · Free'},
-{id:'meta-llama/llama-3.2-3b-instruct:free', name:'Llama 3.2 3B · Free'},
-{id:'google/gemma-3-27b-it:free', name:'Gemma 3 27B · Free'},
-{id:'google/gemma-3-12b-it:free', name:'Gemma 3 12B · Free'},
-{id:'google/gemma-3-4b-it:free', name:'Gemma 3 4B · Free'},
-{id:'deepseek/deepseek-r1:free', name:'DeepSeek R1 · Free'},
-{id:'deepseek/deepseek-r1-0528:free', name:'DeepSeek R1 0528 · Free'},
-{id:'deepseek/deepseek-chat-v3-0324:free', name:'DeepSeek Chat V3 0324 · Free'},
-{id:'qwen/qwen3-30b-a3b:free', name:'Qwen3 30B A3B · Free'},
-{id:'qwen/qwen3-8b:free', name:'Qwen3 8B · Free'},
-{id:'qwen/qwen3-4b:free', name:'Qwen3 4B · Free'},
-{id:'qwen/qwen2.5-vl-7b-instruct:free', name:'Qwen2.5 VL 7B · Free'},
-{id:'mistralai/mistral-small-3.1-24b-instruct:free', name:'Mistral Small 3.1 24B · Free'},
-{id:'mistralai/mistral-nemo:free', name:'Mistral Nemo · Free'},
-{id:'microsoft/phi-4:free', name:'Phi-4 · Free'},
-{id:'nousresearch/hermes-3-llama-3.1-405b:free', name:'Hermes 3 Llama 405B · Free'}
- ];
+// Only the provider's automatic free router is available before scanning.
+// Individual models are populated exclusively from the live OpenRouter catalog.
+const FREE_MODELS = [{id:'openrouter/free', name:'OpenRouter: Auto Free Model'}];
 const STARTER_RANKS = new Map();
 let scannedCatalog = [];
 function estimateModel(model) {
@@ -130,11 +113,11 @@ function renderModelRanking(models, scanned=false) {
     const meta = document.createElement('small'); meta.className = 'model-rank-meta';
     const ctx = model.context_length ? ' · ctx ' + Number(model.context_length).toLocaleString() : '';
     const modality = model.architecture?.modality ? ' · ' + model.architecture.modality : '';
-    const availability = model.liveVerified ? 'LIVE :free listing' : 'preset · availability unverified';
+    const availability = model.liveVerified ? 'LIVE :free listing' : 'not live-verified';
     meta.textContent = model.id + ' · score ' + model.score + '/10' + ctx + modality + ' · ' + availability;
     body.append(name, meta); li.append(num, body); list.append(li);
   });
-  $('modelScanStatus').textContent = (scanned ? 'Live scan: ' + models.filter(m=>m.liveVerified).length + ' listed free models' : 'Preset list · scan to refresh availability') + ' · ordered lowest to highest';
+  $('modelScanStatus').textContent = (scanned ? 'Live scan: ' + models.filter(m=>m.liveVerified).length + ' listed free models' : 'Scan to load currently listed free models') + ' · ordered lowest to highest';
 }
 const CORE_MEMORY = [
   'You are FreeMind AI, a multi-model chat interface powered by OpenRouter.',
@@ -152,7 +135,7 @@ $('toast').classList.remove('hidden');
 clearTimeout(toastTimer);
 toastTimer = setTimeout(() => $('toast').classList.add('hidden'), 2800);
 };
-const selectedModel = () => $('modelSelect').value === 'custom' ? $('customModel').value.trim() : $('modelSelect').value;
+const selectedModel = () => $('modelSelect').value;
 const modelLabel = () => $('modelSelect').selectedOptions[0]?.textContent || selectedModel();
 const safe = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const isMobile = () => window.matchMedia('(max-width: 760px)').matches;
@@ -187,7 +170,7 @@ document.body.classList.remove('locked');
 $('workspaceApp').setAttribute('aria-hidden', 'false');
 $('lockScreen').classList.add('hidden');
 $('connectionStatus').textContent = 'OpenRouter connected';
-$('platformNotice').textContent = 'Connected to OpenRouter. Your key stays in this page memory only; provider limits and model availability may change.';
+$('platformNotice').textContent = 'Connected to OpenRouter. Scan results include only catalog-listed :free model variants; availability and rate limits may change.';
 lockStatus('Access verified.', 'success');
 showToast('FreeMind AI unlocked.');
 $('refreshModels').click();
@@ -274,7 +257,8 @@ if (!text) return;
 const key = $('apiKey').value.trim();
 if (!key) { showToast('Open the sidebar ☰ and add your OpenRouter API key first.'); if (isMobile()) setSidebar(true); $('apiKey').focus(); return; }
 const model = selectedModel();
-if (!model) { showToast('Choose a model or enter a model ID.'); return; }
+if (!model) { showToast('Choose a model from the free catalog.'); return; }
+if (model !== 'openrouter/free' && !model.endsWith(':free')) { showToast('Blocked: only OpenRouter free model variants are allowed. Scan the catalog again.'); return; }
 $('prompt').value = '';
 renderMessage('user', text);
 history.push({role:'user', content:text});
@@ -305,9 +289,7 @@ if (last?.role === 'user' && last.content === text) history.pop();
 busy = false; $('sendBtn').disabled = false;
 }
 }
-$('modelSelect').addEventListener('change', () => {
-$('customModelWrap').classList.toggle('hidden', $('modelSelect').value !== 'custom');
-});
+$('modelSelect').addEventListener('change', () => {});
 $('temperature').addEventListener('input', () => { $('tempValue').textContent = $('temperature').value; });
 $('sendBtn').addEventListener('click', () => sendMessage());
 $('prompt').addEventListener('keydown', event => {
@@ -354,21 +336,23 @@ showToast('Memory export created.');
 $('refreshModels').addEventListener('click', async () => {
 const key = $('apiKey').value.trim();
 if (!key) { showToast('Add your OpenRouter API key in the sidebar first.'); if (isMobile()) setSidebar(true); $('apiKey').focus(); return; }
-const button = $('refreshModels'); button.disabled = true; button.textContent = 'Scanning catalog…';
+const button = $('refreshModels'); button.disabled = true; button.textContent = 'Verifying free models…';
 $('modelScanStatus').textContent = 'Contacting OpenRouter model catalog…';
 try {
 const response = await fetch('https://openrouter.ai/api/v1/models', {headers:{'Authorization':'Bearer ' + key}});
 const data = await response.json();
 if (!response.ok) throw new Error(data?.error?.message || `HTTP ${response.status}`);
-const liveFree = (data.data || []).filter(model => String(model.id || '').endsWith(':free') || model.id === 'openrouter/free');
-const liveById = new Map(liveFree.map(model => [model.id, {...model, liveVerified:true}]));
-const merged = new Map();
-for (const model of FREE_MODELS) {
-  const live = liveById.get(model.id);
-  merged.set(model.id, live ? {...model, ...live, name:live.name || model.name, liveVerified:true} : {...model, liveVerified:false});
-}
-for (const model of liveFree) merged.set(model.id, {...model, name:model.name || model.id, liveVerified:true});
-const free = [...merged.values()];
+// OpenRouter's :free variant suffix is the eligibility filter. Never merge stale presets.
+// The auto router is a separate provider route and is not counted as a concrete model.
+const free = (data.data || [])
+  .filter(model => typeof model.id === 'string' && model.id.endsWith(':free'))
+  .filter(model => {
+    const p = model.pricing || {};
+    const hasPricing = p.prompt != null && p.completion != null;
+    if (!hasPricing) return true; // :free suffix is the catalog's free-variant marker.
+    return Number(p.prompt) === 0 && Number(p.completion) === 0;
+  })
+  .map(model => ({...model, name:model.name || model.id, liveVerified:true}));
 const previous = selectedModel(); const select = $('modelSelect'); select.replaceChildren();
 const auto = document.createElement('option'); auto.value = 'openrouter/free'; auto.textContent = '00 · AUTO · OpenRouter Free Router'; select.append(auto);
 const ranked = free.map(estimateModel).sort((a,b)=>a.score-b.score || (a.name||a.id).localeCompare(b.name||b.id));
@@ -388,17 +372,15 @@ for (const group of groups) {
   });
   if (optgroup.children.length) select.append(optgroup);
 }
-const custom = document.createElement('option'); custom.value = 'custom'; custom.textContent = 'Custom model ID…'; select.append(custom);
 if ([...select.options].some(option => option.value === previous)) select.value = previous;
-$('customModelWrap').classList.toggle('hidden', select.value !== 'custom');
 scannedCatalog = free;
 renderModelRanking(free, true);
 const verifiedCount = free.filter(model=>model.liveVerified).length;
 showToast(`Scanned ${verifiedCount} live free model IDs. Ranking is a rough estimate, not a benchmark.`);
 } catch (err) {
-$('modelScanStatus').textContent = 'Scan failed · showing preset estimates';
+$('modelScanStatus').textContent = 'Scan failed · no new models verified; retry the live scan';
 showToast('Could not scan models: ' + (err?.message || 'Unknown error'));
-} finally { button.disabled = false; button.textContent = '↻ Scan free model catalog'; }
+} finally { button.disabled = false; button.textContent = '↻ Scan & verify free models'; }
 });
 const promptBox = $('prompt');
 promptBox.addEventListener('focus', () => {
@@ -406,8 +388,8 @@ window.setTimeout(() => promptBox.scrollIntoView({behavior:'smooth', block:'near
 });
 const ua = navigator.userAgent || '';
 if (!/Android/i.test(ua)) {
-$('platformNotice').textContent = 'Android-first experience · This preview remains usable for testing, but the layout is optimized for Chrome on Android. Connect using your own OpenRouter key to send messages. Free model availability and rate limits can change.';
+$('platformNotice').textContent = 'Android-first experience · This preview remains usable for testing, but the layout is optimized for Chrome on Android. Connect using your own OpenRouter key to send messages. Only catalog-listed free variants are selectable after scanning. Availability and rate limits can change.';
 }
 renderMemory();
-renderModelRanking(FREE_MODELS);
+renderModelRanking([], false);
 })();</script></body></html>
