@@ -361,6 +361,53 @@ button.primary{background:#8fe0c1!important;color:#092019!important;border-color
 @media(max-width:760px){.welcome{padding:18px!important;border-radius:14px!important}.bubble{padding:9px!important}.code-panel pre{font-size:11px!important}.composer{border-radius:13px!important}}
 @media(prefers-reduced-motion:reduce){.quick:hover{transform:none}}
 
+
+/* FreeMind UI refresh — restrained sci-fi details, high contrast, no excessive glow. */
+:root{--bg:#0a1018;--panel:#101a26;--panel2:#152333;--line:#2b3b4d;--text:#e9f1f8;--muted:#9aabba;--accent:#79e0bd;--accent-strong:#a1f5d9}
+html,body{background:var(--bg)!important;color:var(--text)!important}
+body{background:radial-gradient(ellipse at 78% -20%,rgba(70,190,157,.13),transparent 42%),linear-gradient(180deg,#0a1018,#0b121b 58%,#0a1018)!important}
+.app{grid-template-columns:276px minmax(0,1fr)!important;background:transparent!important}
+.sidebar{background:#0e1722!important;border-right:1px solid #29394a!important;padding:19px 14px!important;gap:16px!important}
+.brand{border-bottom:1px solid #263849!important;padding:0 3px 14px!important}
+.logo{background:linear-gradient(145deg,#a1f5d9,#5dcba6)!important;color:#082019!important;border-radius:10px!important}
+.brand h1{color:#f1f7fc!important;font-size:17px!important;letter-spacing:-.25px!important}
+.brand p,.hint,.memory-count,.side-bottom{color:#91a5b8!important}
+.section-label{color:#91d9c1!important;letter-spacing:1.2px!important}
+.field label,.sidebar label{color:#cfdae5!important}
+.field input,.field select,.field textarea,.composer textarea,.lock-field input{background:#09121c!important;color:#edf5fb!important;border:1px solid #304357!important;border-radius:9px!important;box-shadow:none!important}
+.field input:focus,.field select:focus,.field textarea:focus,.composer textarea:focus{border-color:#79e0bd!important;outline:2px solid #79e0bd22!important}
+button{background:#172433!important;color:#e7f1f8!important;border:1px solid #33485b!important;border-radius:8px!important;box-shadow:none!important;min-height:36px!important;transition:background-color .12s,border-color .12s!important}
+button:hover{background:#203347!important;border-color:#568b7d!important;transform:none!important}
+button.primary{background:#85e8c4!important;color:#092019!important;border-color:#85e8c4!important;font-weight:750!important}
+button.primary:hover{background:#a4f5d8!important}
+.topbar{background:rgba(12,20,31,.96)!important;border-bottom:1px solid #293a4b!important;backdrop-filter:none!important;min-height:58px!important;padding:9px clamp(14px,2.5vw,30px)!important}
+.topbar-title{color:#edf5fb!important;letter-spacing:-.25px!important}
+.status{color:#9be9cc!important}.dot{background:#79e0bd!important;box-shadow:none!important}
+.content{max-width:1120px!important;width:100%!important;padding:24px clamp(16px,3vw,34px) 16px!important}
+.welcome{border:1px solid #2b3e50!important;border-radius:17px!important;background:linear-gradient(135deg,#142231,#101a27)!important;padding:clamp(20px,3vw,32px)!important;box-shadow:none!important}
+.welcome h2{font-size:clamp(30px,4vw,46px)!important;line-height:1.08!important;letter-spacing:-1.3px!important;color:#f1f7fc!important}
+.welcome h2 span{color:#8de8c8!important}.welcome p{color:#a8b9c8!important;line-height:1.65!important}
+.eyebrow{color:#a0efd3!important;background:#132b2b!important;border:1px solid #31544d!important;border-radius:5px!important;padding:5px 8px!important}
+.quick{background:#111e2b!important;border:1px solid #2a3c4d!important;border-radius:10px!important;box-shadow:none!important;min-height:86px!important}
+.quick:hover{background:#172838!important;border-color:#527b75!important}.quick strong{color:#e8f2f8!important}.quick span{color:#a0b1c1!important}
+.messages{gap:18px!important}.message{gap:11px!important}.avatar{border-radius:8px!important;border:1px solid #31485a!important;background:#1a2c3b!important;color:#9debd0!important;box-shadow:none!important}
+.message.user .avatar{background:#203344!important;color:#d7eaff!important}
+.bubble{background:#111c29!important;border:1px solid #2b3d4f!important;border-radius:12px!important;box-shadow:none!important;padding:12px 14px!important}
+.message.user .bubble{background:#142a30!important;border-color:#31564f!important}
+.msg-head{color:#e7f1f8!important}.msg-head small{background:#1a2a38!important;border:1px solid #304458!important;border-radius:5px!important;color:#a7bacb!important}
+.msg-text{color:#dce7f0!important;line-height:1.7!important;overflow-wrap:anywhere!important}.msg-text pre{background:#08111a!important;border:1px solid #293f50!important;border-radius:8px!important;overflow:auto!important}
+.code-panel{background:#09131d!important;border:1px solid #365348!important;border-radius:9px!important;box-shadow:none!important}.code-panel-head{background:#13232d!important;border-bottom:1px solid #2c473f!important}.code-language{color:#9cebd0!important}.code-content{color:#e2f2eb!important}
+.composer-wrap{background:linear-gradient(transparent,rgba(10,16,24,.98) 20%)!important;padding:12px 0 12px!important}
+.composer{max-width:920px!important;background:#101b28!important;border:1px solid #35495c!important;border-radius:13px!important;padding:8px 10px!important;box-shadow:none!important;backdrop-filter:none!important}
+.composer textarea{min-height:44px!important;max-height:160px!important;background:transparent!important;border:0!important;padding:8px!important;resize:vertical!important}
+.composer-foot span{color:#92a7b9!important}.right-actions button{min-height:36px!important}
+.toast{background:#c4f8e4!important;color:#09221a!important;border:1px solid #77c9ad!important;border-radius:8px!important;box-shadow:none!important}
+#wallpaperLayer{opacity:.25!important}#wallpaperShade{background:linear-gradient(135deg,rgba(4,9,18,.78),rgba(7,13,24,.86))!important}
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+@media(min-width:761px){html,body{height:100%;overflow:hidden!important}.app,#workspaceApp{display:grid!important;grid-template-columns:276px minmax(0,1fr)!important;width:100%;height:100vh;height:100dvh;min-height:0!important;overflow:hidden!important;align-items:stretch!important}#sidebar.sidebar{position:relative!important;top:auto!important;height:100vh;height:100dvh;min-height:0!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;align-self:stretch!important;z-index:1!important}main{height:100vh;height:100dvh;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}.topbar{flex:0 0 auto!important}.content{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding-bottom:8px!important}.composer-wrap{position:relative!important;flex:0 0 auto!important;padding:8px clamp(16px,3vw,34px) 12px!important}.composer{margin:0 auto!important}.welcome{margin-top:10px!important}}
+@media(max-width:760px){.app{display:block!important;min-height:100dvh!important}.sidebar,.sidebar.open{background:#0e1722!important}.topbar{position:sticky!important;top:0!important;z-index:5!important}.content{padding:14px 11px 12px!important}.welcome{padding:18px!important;border-radius:12px!important}.welcome h2{font-size:clamp(29px,8vw,38px)!important}.composer-wrap{position:sticky!important;bottom:0!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important}.composer{border-radius:11px!important}.composer textarea{min-height:42px!important}.bubble{padding:10px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style></head><body class="locked"><div id="wallpaperLayer" aria-hidden="true"><div id="wallpaperShade"></div></div><div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><section class="lock-card"><div class="lock-brand"><div class="lock-logo">✳</div><div><strong>FreeMind AI</strong><small>Android Edition · Secure launch</small></div></div><div class="lock-kicker">Your models. Your control.</div><h1 id="lockTitle">Unlock your<br><span>AI workspace.</span></h1><p class="lock-copy">Enter your own OpenRouter API key to unlock FreeMind AI. The key is checked with OpenRouter, used for your requests, and kept only in this page's memory—not saved to local storage.</p><form id="unlockForm"><div class="lock-field"><label for="unlockProvider">Initial provider</label><select id="unlockProvider"><option value="openrouter">OpenRouter</option><option value="gemini">Google Gemini</option><option value="groq">Groq</option><option value="huggingface">Hugging Face</option><option value="cerebras">Cerebras · free-tier quota</option></select></div><div class="lock-field"><label for="unlockKey" id="unlockKeyLabel">OpenRouter API key</label><input id="unlockKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your provider API key" required></div><button id="unlockBtn" class="primary" type="submit">Connect & Unlock FreeMind AI ↗</button><div id="lockStatus" class="lock-status" role="status" aria-live="polite">The selected provider key is checked before unlocking. Keys stay in page memory only.</div></form><div class="lock-foot"><strong>Privacy note:</strong> This standalone HTML sends your key directly from your browser to OpenRouter when checking access and making requests. For a public website, a secure backend proxy is safer. Free model availability, prices, and usage limits are controlled by providers.</div></section></div><div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div><div class="app" id="workspaceApp" aria-hidden="true"><aside class="sidebar" id="sidebar" aria-label="Workspace settings"><div class="brand"><div class="logo">✳</div><div><h1>FreeMind AI</h1><p>Multi-model workspace</p></div></div><section><p class="section-label">Model router</p><div class="field"><label for="modelSelect">Choose a free model</label><p class="hint">OpenRouter models appear when the live catalog reports $0 text input and output pricing. Other providers expose account-specific catalogs; free quotas and availability vary.</p><select id="modelSelect"><option value="openrouter/free">00 · AUTO · OpenRouter Free Router</option></select></div><div class="field"><label for="apiKey">OpenRouter API key</label><input id="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter your replacement key"></div><p class="hint">Keys stay in this page memory only. Never commit keys to GitHub. Browser apps expose keys during use; a secure backend proxy is safer for public deployments.</p>
 <div class="field"><label for="geminiKey">Google Gemini API key</label><input id="geminiKey" type="password" autocomplete="off" autocapitalize="off" placeholder="Gemini API key"></div>
 <div class="field"><label for="groqKey">Groq API key</label><input id="groqKey" type="password" autocomplete="off" autocapitalize="off" placeholder="Groq API key"></div>
@@ -682,6 +729,11 @@ if (!response.ok) {
 const errorData = await response.json().catch(() => ({}));
 throw new Error(errorData?.error?.message || errorData?.error || `${providerNames[provider]} returned HTTP ${response.status}`);
 }
+const extractContent = packet => {
+if (provider === 'gemini') return (packet?.candidates?.[0]?.content?.parts || []).map(part => part.text || '').join('');
+const content = packet?.choices?.[0]?.delta?.content;
+return typeof content === 'string' ? content : Array.isArray(content) ? content.map(part => part.text || '').join('') : '';
+};
 if (!response.body || !response.body.getReader || (response.headers.get('content-type') || '').includes('application/json')) {
 const fallback = await response.json().catch(() => ({}));
 const content = provider === 'gemini'
@@ -691,39 +743,57 @@ const text = typeof content === 'string' ? content : Array.isArray(content) ? co
 target.textContent = text;
 return text;
 }
+target.replaceChildren(); // Remove the temporary “Thinking…” placeholder before appending streamed text.
 const reader = response.body.getReader();
 const decoder = new TextDecoder();
-let buffer = '', answer = '', done = false;
-const accept = raw => {
-const line = raw.trim();
-if (!line.startsWith('data:')) return;
-const payload = line.slice(5).trim();
+let buffer = '', answer = '', done = false, pendingDisplay = '', displayTimer = null;
+// Append only new text in small batches. Replacing the whole accumulated answer for every token
+// makes long generations progressively slower (quadratic DOM work) and can freeze the UI.
+const flushDisplay = () => {
+if (displayTimer !== null) { clearTimeout(displayTimer); displayTimer = null; }
+if (!pendingDisplay) return;
+target.append(document.createTextNode(pendingDisplay));
+pendingDisplay = '';
+};
+const queueDisplay = piece => {
+if (!piece) return;
+pendingDisplay += piece;
+if (pendingDisplay.length >= 384) flushDisplay();
+else if (displayTimer === null) displayTimer = setTimeout(flushDisplay, 45);
+};
+const acceptEvent = raw => {
+const dataLines = raw.split(/\r?\n/).filter(line => line.startsWith('data:')).map(line => line.slice(5).replace(/^ /, ''));
+if (!dataLines.length) return;
+const payload = dataLines.join('\n').trim();
 if (!payload || payload === '[DONE]') return;
-try {
-const packet = JSON.parse(payload);
-let piece = '';
-if (provider === 'gemini') piece = (packet?.candidates?.[0]?.content?.parts || []).map(part => part.text || '').join('');
-else {
-const content = packet?.choices?.[0]?.delta?.content;
-piece = typeof content === 'string' ? content : Array.isArray(content) ? content.map(part => part.text || '').join('') : '';
-}
-if (piece) { answer += piece; target.textContent = answer; }
+let packet;
+try { packet = JSON.parse(payload); }
+catch (_) { return; }
 const providerError = packet?.error?.message || packet?.error;
 if (providerError) throw new Error(String(providerError));
-} catch (err) {
-if (err instanceof SyntaxError) return;
-throw err;
-}
+const piece = extractContent(packet);
+if (piece) { answer += piece; queueDisplay(piece); }
 };
+try {
 while (!done) {
 const result = await reader.read();
 done = result.done;
 buffer += decoder.decode(result.value || new Uint8Array(), {stream: !done});
-const lines = buffer.split(/\r?\n/); buffer = lines.pop() || '';
-for (const line of lines) accept(line);
+// SSE events are separated by a blank line. Preserve incomplete events across network chunks.
+const events = buffer.split(/\r?\n\r?\n/);
+buffer = events.pop() || '';
+for (const event of events) acceptEvent(event);
 }
-if (buffer.trim()) accept(buffer);
+if (buffer.trim()) acceptEvent(buffer);
+flushDisplay();
 return answer;
+} catch (error) {
+flushDisplay();
+try { await reader.cancel(); } catch (_) {}
+throw error;
+} finally {
+if (displayTimer !== null) clearTimeout(displayTimer);
+}
 }
 async function sendMessage(prefill) {
 if (busy) return;
@@ -911,3 +981,4 @@ $('platformNotice').textContent = 'Desktop workspace · A simple, familiar layou
 renderMemory();
 renderModelRanking([], false);
 })();</script></body></html>
+
