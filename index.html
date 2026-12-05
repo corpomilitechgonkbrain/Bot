@@ -132,6 +132,26 @@ main{background:transparent!important}.topbar{position:sticky;top:0;z-index:5;ba
   .sidebar section,.sidebar .brand,.sidebar .side-bottom{flex-shrink:0!important}
   .sidebar .side-bottom{margin-top:18px!important}
 }
+
+/* Final cross-browser drawer scrolling override (Opera/Chromium/Android). */
+html, body { overscroll-behavior-y: auto; }
+@media (max-width:760px) {
+  #sidebar {
+    position:fixed !important; inset:0 auto 0 0 !important;
+    width:min(90vw,390px) !important;
+    height:100vh !important; height:100dvh !important; max-height:100dvh !important;
+    display:block !important; overflow-y:scroll !important; overflow-x:hidden !important;
+    -webkit-overflow-scrolling:touch !important; touch-action:pan-y !important;
+    overscroll-behavior-y:auto !important; scrollbar-gutter:auto !important;
+    padding-top:calc(18px + env(safe-area-inset-top)) !important;
+    padding-bottom:calc(26px + env(safe-area-inset-bottom)) !important;
+    z-index:1001 !important; transform:translateX(-105%); visibility:hidden;
+  }
+  #sidebar.open { transform:translateX(0) !important; visibility:visible !important; }
+  #sidebar > * { flex-shrink:0 !important; }
+  #sidebar .side-bottom { margin-top:18px !important; }
+  #sidebarBackdrop.show { z-index:1000 !important; }
+}
 </style></head><body class="locked"><div id="wallpaperLayer" aria-hidden="true"><div id="wallpaperShade"></div></div><div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><section class="lock-card"><div class="lock-brand"><div class="lock-logo">✳</div><div><strong>FreeMind AI</strong><small>Android Edition · Secure launch</small></div></div><div class="lock-kicker">Your models. Your control.</div><h1 id="lockTitle">Unlock your<br><span>AI workspace.</span></h1><p class="lock-copy">Enter your own OpenRouter API key to unlock FreeMind AI. The key is checked with OpenRouter, used for your requests, and kept only in this page's memory—not saved to local storage.</p><form id="unlockForm"><div class="lock-field"><label for="unlockProvider">Initial provider</label><select id="unlockProvider"><option value="openrouter">OpenRouter</option><option value="gemini">Google Gemini</option><option value="groq">Groq</option><option value="huggingface">Hugging Face</option><option value="cerebras">Cerebras · free-tier quota</option></select></div><div class="lock-field"><label for="unlockKey" id="unlockKeyLabel">OpenRouter API key</label><input id="unlockKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your provider API key" required></div><button id="unlockBtn" class="primary" type="submit">Connect & Unlock FreeMind AI ↗</button><div id="lockStatus" class="lock-status" role="status" aria-live="polite">The selected provider key is checked before unlocking. Keys stay in page memory only.</div></form><div class="lock-foot"><strong>Privacy note:</strong> This standalone HTML sends your key directly from your browser to OpenRouter when checking access and making requests. For a public website, a secure backend proxy is safer. Free model availability, prices, and usage limits are controlled by providers.</div></section></div><div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div><div class="app" id="workspaceApp" aria-hidden="true"><aside class="sidebar" id="sidebar" aria-label="Workspace settings"><div class="brand"><div class="logo">✳</div><div><h1>FreeMind AI</h1><p>Multi-model workspace</p></div></div><section><p class="section-label">Model router</p><div class="field"><label for="modelSelect">Choose a free model</label><p class="hint">OpenRouter models appear when the live catalog reports $0 text input and output pricing. Other providers expose account-specific catalogs; free quotas and availability vary.</p><select id="modelSelect"><option value="openrouter/free">00 · AUTO · OpenRouter Free Router</option></select></div><div class="field"><label for="apiKey">OpenRouter API key</label><input id="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter your replacement key"></div><p class="hint">Keys stay in this page memory only. Never commit keys to GitHub. Browser apps expose keys during use; a secure backend proxy is safer for public deployments.</p>
 <div class="field"><label for="geminiKey">Google Gemini API key</label><input id="geminiKey" type="password" autocomplete="off" autocapitalize="off" placeholder="Gemini API key"></div>
 <div class="field"><label for="groqKey">Groq API key</label><input id="groqKey" type="password" autocomplete="off" autocapitalize="off" placeholder="Groq API key"></div>
@@ -304,6 +324,9 @@ document.body.style.overflow = '';
 document.documentElement.style.overflow = '';
 }
 $('sidebar').addEventListener('click', event => event.stopPropagation());
+// Keep touch gestures inside the drawer and make scroll position native on mobile browsers.
+$('sidebar').addEventListener('touchmove', event => { if (isMobile()) event.stopPropagation(); }, {passive:true});
+$('sidebar').addEventListener('wheel', event => { if (isMobile()) event.stopPropagation(); }, {passive:true});
 $('sidebarToggle').addEventListener('click', () => setSidebar(!$('sidebar').classList.contains('open')));
 $('sidebarBackdrop').addEventListener('click', () => setSidebar(false));
 document.addEventListener('keydown', event => { if (event.key === 'Escape') setSidebar(false); });
