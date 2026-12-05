@@ -199,6 +199,42 @@ main{background:transparent!important}.topbar{position:sticky;top:0;z-index:5;ba
   .right-actions button{min-height:36px!important;padding:6px 10px!important}
 }
 
+
+/* Desktop-focused classic FreeMind layout with restrained modern polish */
+:root{
+ --bg:#101419;--panel:#171d24;--panel2:#1d252e;--line:#303b46;
+ --text:#e8edf2;--muted:#a0acb8;--accent:#83c9ac;--danger:#ff9b9b;
+}
+html,body{background:var(--bg)!important;background-image:none!important}
+body{font-size:14px;line-height:1.5}
+.app{grid-template-columns:270px minmax(0,1fr)!important;max-width:none!important}
+.sidebar{background:#151a20!important;padding:18px 14px!important;gap:15px!important;border-right:1px solid #2c353f!important}
+.logo{width:34px!important;height:34px!important;border-radius:8px!important;font-size:19px!important}
+.brand{gap:9px!important;padding-bottom:9px!important}
+.brand h1{font-size:16px!important}
+main{min-height:100vh!important;background:transparent!important}
+.topbar{min-height:58px!important;padding:9px 22px!important;background:#12171d!important}
+.content{width:min(980px,100%)!important;padding:22px 26px!important}
+.welcome{padding:12px 0 8px!important;margin:16px 0 20px!important}
+.welcome h2{font-size:clamp(26px,2.8vw,34px)!important;letter-spacing:-.4px!important;line-height:1.18!important}
+.welcome p{max-width:680px!important;font-size:14px!important}
+.composer{max-width:900px!important;width:100%!important;margin:14px auto 0!important;padding:8px!important;border-radius:9px!important;border:1px solid #35404b!important;background:#171d24!important;box-shadow:none!important}
+.composer textarea{min-height:46px!important;max-height:150px!important;padding:9px 10px!important;border-radius:5px!important;background:#11161c!important;font-size:14px!important;resize:vertical!important}
+.composer button,.right-actions button{border-radius:6px!important;box-shadow:none!important}
+button,input,select,textarea{border-radius:6px}
+button{transition:background-color .12s ease,border-color .12s ease!important}
+button:hover{filter:brightness(1.06)}
+.message{animation:none!important;gap:10px!important}
+.avatar{border-radius:7px!important;width:29px!important;height:29px!important}
+.message-content,.bubble{box-shadow:none!important}
+pre,code,.code-block{box-shadow:none!important}
+* ,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+@media(min-width:761px){
+ .app{align-items:start!important;min-height:100vh!important}
+ .sidebar{position:sticky!important;top:0!important;height:100vh!important;overflow-y:auto!important;align-self:start!important}
+ .content{padding-top:22px!important}
+}
+
 </style></head><body class="locked"><div id="wallpaperLayer" aria-hidden="true"><div id="wallpaperShade"></div></div><div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><section class="lock-card"><div class="lock-brand"><div class="lock-logo">✳</div><div><strong>FreeMind AI</strong><small>Android Edition · Secure launch</small></div></div><div class="lock-kicker">Your models. Your control.</div><h1 id="lockTitle">Unlock your<br><span>AI workspace.</span></h1><p class="lock-copy">Enter your own OpenRouter API key to unlock FreeMind AI. The key is checked with OpenRouter, used for your requests, and kept only in this page's memory—not saved to local storage.</p><form id="unlockForm"><div class="lock-field"><label for="unlockProvider">Initial provider</label><select id="unlockProvider"><option value="openrouter">OpenRouter</option><option value="gemini">Google Gemini</option><option value="groq">Groq</option><option value="huggingface">Hugging Face</option><option value="cerebras">Cerebras · free-tier quota</option></select></div><div class="lock-field"><label for="unlockKey" id="unlockKeyLabel">OpenRouter API key</label><input id="unlockKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your provider API key" required></div><button id="unlockBtn" class="primary" type="submit">Connect & Unlock FreeMind AI ↗</button><div id="lockStatus" class="lock-status" role="status" aria-live="polite">The selected provider key is checked before unlocking. Keys stay in page memory only.</div></form><div class="lock-foot"><strong>Privacy note:</strong> This standalone HTML sends your key directly from your browser to OpenRouter when checking access and making requests. For a public website, a secure backend proxy is safer. Free model availability, prices, and usage limits are controlled by providers.</div></section></div><div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div><div class="app" id="workspaceApp" aria-hidden="true"><aside class="sidebar" id="sidebar" aria-label="Workspace settings"><div class="brand"><div class="logo">✳</div><div><h1>FreeMind AI</h1><p>Multi-model workspace</p></div></div><section><p class="section-label">Model router</p><div class="field"><label for="modelSelect">Choose a free model</label><p class="hint">OpenRouter models appear when the live catalog reports $0 text input and output pricing. Other providers expose account-specific catalogs; free quotas and availability vary.</p><select id="modelSelect"><option value="openrouter/free">00 · AUTO · OpenRouter Free Router</option></select></div><div class="field"><label for="apiKey">OpenRouter API key</label><input id="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter your replacement key"></div><p class="hint">Keys stay in this page memory only. Never commit keys to GitHub. Browser apps expose keys during use; a secure backend proxy is safer for public deployments.</p>
 <div class="field"><label for="geminiKey">Google Gemini API key</label><input id="geminiKey" type="password" autocomplete="off" autocapitalize="off" placeholder="Gemini API key"></div>
 <div class="field"><label for="groqKey">Groq API key</label><input id="groqKey" type="password" autocomplete="off" autocapitalize="off" placeholder="Groq API key"></div>
@@ -738,7 +774,7 @@ window.setTimeout(() => promptBox.scrollIntoView({behavior:'smooth', block:'near
 });
 const ua = navigator.userAgent || '';
 if (!/Android/i.test(ua)) {
-$('platformNotice').textContent = 'Android-first experience · This preview remains usable for testing, but the layout is responsive across modern browsers, including Opera, Chrome, Firefox, and Safari. Connect using your own OpenRouter key to send messages. OpenRouter models with explicit zero input/output prices are selectable after scanning. Availability and rate limits can change.';
+$('platformNotice').textContent = 'Desktop workspace · A simple, familiar layout with subtle modern styling. Connect using your own OpenRouter key to send messages. OpenRouter models with explicit zero input/output prices are selectable after scanning. Availability and rate limits can change.';
 }
 // Polyglot Lab: preview and export starter files that connect through REST/JSON or FFI.
 // Custom wallpaper controls removed; keep the default gradient background.
