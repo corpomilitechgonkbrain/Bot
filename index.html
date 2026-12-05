@@ -283,6 +283,84 @@ button, .composer, .quick{box-shadow:none!important}
   .content{overflow:visible!important}
 }
 
+
+/* Reliability patch: coherent model responses and predictable desktop workspace scrolling. */
+@media (min-width: 761px) {
+  html, body { height: 100%; min-height: 100%; overflow: hidden !important; }
+  .app, #workspaceApp {
+    display: grid !important;
+    grid-template-columns: 270px minmax(0, 1fr) !important;
+    width: 100% !important; height: 100vh !important; height: 100dvh !important;
+    min-height: 0 !important; overflow: hidden !important; align-items: stretch !important;
+  }
+  #sidebar.sidebar {
+    position: relative !important; top: auto !important; align-self: stretch !important;
+    height: 100vh !important; height: 100dvh !important; min-height: 0 !important;
+    max-height: none !important; overflow-x: hidden !important; overflow-y: auto !important;
+    overscroll-behavior-y: contain !important; scrollbar-width: thin !important;
+  }
+  main {
+    display: flex !important; flex-direction: column !important;
+    min-width: 0 !important; min-height: 0 !important;
+    height: 100vh !important; height: 100dvh !important; overflow: hidden !important;
+  }
+  .topbar { flex: 0 0 auto !important; }
+  .content {
+    flex: 1 1 auto !important; min-height: 0 !important; height: auto !important;
+    width: 100% !important; max-width: none !important; margin: 0 !important;
+    overflow-x: hidden !important; overflow-y: auto !important;
+    overscroll-behavior-y: contain !important;
+    padding: 20px clamp(18px, 3vw, 40px) 0 !important;
+  }
+  .composer-wrap {
+    position: sticky !important; bottom: 0 !important; flex: 0 0 auto !important;
+    z-index: 8 !important; padding: 10px clamp(18px, 3vw, 40px) 12px !important;
+    background: linear-gradient(transparent, var(--bg) 20%) !important;
+  }
+  .composer { max-width: 980px !important; margin: 0 auto !important; }
+  #messages { width: 100% !important; max-width: 980px !important; margin-left: auto !important; margin-right: auto !important; }
+  .welcome { max-width: 980px; margin-left: auto !important; margin-right: auto !important; width: 100%; }
+}
+@media (max-width: 760px) {
+  html, body { height: auto !important; min-height: 100% !important; overflow-x: hidden !important; overflow-y: auto !important; }
+  .app, #workspaceApp, main { height: auto !important; min-height: 100dvh !important; overflow: visible !important; }
+  .content { overflow: visible !important; }
+}
+/* The model's selected language and task remain explicit; default creativity is 0.3 for steadier output. */
+
+
+/* Refined futuristic workspace: restrained color, practical contrast, no excessive glow. */
+:root{--bg:#0b1118;--panel:#111a24;--panel2:#172331;--line:#2a3949;--text:#e9f0f7;--muted:#9aabba;--accent:#8fe0c1;--danger:#ff9b9b}
+html,body{background:var(--bg)!important;color:var(--text)!important}
+body{background:radial-gradient(ellipse at 68% -20%,rgba(73,133,130,.16),transparent 42%),linear-gradient(180deg,#0b1118,#0d131b 65%,#0b1118)!important}
+.sidebar{background:#101720!important;border-right:1px solid #293848!important}
+.logo{background:#8fe0c1!important;color:#0b2019!important;border-radius:10px!important}
+.topbar{background:rgba(13,20,29,.96)!important;border-bottom:1px solid #2a3949!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.welcome{background:linear-gradient(145deg,rgba(22,35,47,.78),rgba(15,24,34,.64))!important;border:1px solid #2b3b4c!important;border-radius:18px!important;padding:clamp(18px,3vw,30px)!important}
+.welcome h2{letter-spacing:-1px!important;line-height:1.12!important}.welcome h2 span{color:var(--accent)!important}
+.quick{background:#121c27!important;border:1px solid #2a3949!important;border-radius:12px!important;box-shadow:none!important}
+.quick:hover{border-color:#547b78!important;transform:translateY(-1px)}
+.bubble{background:#121c27!important;border:1px solid #2b3b4c!important;border-radius:14px!important;box-shadow:none!important;padding:10px 12px!important}
+.message.user .bubble{background:#142b2d!important;border-color:#315d5a!important}
+.msg-text{line-height:1.68!important;color:#e2eaf2!important}
+.composer-wrap{background:linear-gradient(transparent,rgba(11,17,24,.98) 24%)!important}
+.composer{background:#111a24!important;border:1px solid #344758!important;border-radius:14px!important;box-shadow:none!important;backdrop-filter:none!important}
+.composer textarea{background:transparent!important;min-height:48px!important;max-height:130px!important}
+button{box-shadow:none!important;transition:border-color .14s ease,background-color .14s ease!important}
+button:hover{transform:none!important;border-color:#6a9d91!important}
+button.primary{background:#8fe0c1!important;color:#092019!important;border-color:#8fe0c1!important}
+.field input:focus,.field select:focus,.field textarea:focus,.composer textarea:focus{box-shadow:0 0 0 2px rgba(143,224,193,.12)!important}
+.code-panel{background:#0b121a!important;border:1px solid #344758!important;border-radius:12px!important;box-shadow:none!important;overflow:hidden!important}
+.code-panel-head{background:#15212d!important;border-bottom:1px solid #344758!important;gap:10px!important;flex-wrap:wrap}
+.code-language{color:#9fe6ce!important;overflow-wrap:anywhere}
+.code-panel pre{max-width:100%;overflow:auto!important;overscroll-behavior-x:contain;white-space:pre!important;tab-size:2!important;font-size:12px!important;line-height:1.6!important}
+.code-content{white-space:pre!important;overflow-wrap:normal!important;word-break:normal!important}
+.copy-code-btn,.copy-response-btn{min-height:30px!important;border-radius:7px!important}
+#messages{scroll-margin-bottom:18px}
+@media(min-width:761px){.app{grid-template-columns:270px minmax(0,1fr)!important}.sidebar{height:100dvh!important;overflow-y:auto!important}.content{max-width:1080px!important}.welcome{margin-top:14px!important}.composer-wrap{padding-left:clamp(18px,3vw,42px)!important;padding-right:clamp(18px,3vw,42px)!important}.composer{max-width:980px!important}}
+@media(max-width:760px){.welcome{padding:18px!important;border-radius:14px!important}.bubble{padding:9px!important}.code-panel pre{font-size:11px!important}.composer{border-radius:13px!important}}
+@media(prefers-reduced-motion:reduce){.quick:hover{transform:none}}
+
 </style></head><body class="locked"><div id="wallpaperLayer" aria-hidden="true"><div id="wallpaperShade"></div></div><div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><section class="lock-card"><div class="lock-brand"><div class="lock-logo">✳</div><div><strong>FreeMind AI</strong><small>Android Edition · Secure launch</small></div></div><div class="lock-kicker">Your models. Your control.</div><h1 id="lockTitle">Unlock your<br><span>AI workspace.</span></h1><p class="lock-copy">Enter your own OpenRouter API key to unlock FreeMind AI. The key is checked with OpenRouter, used for your requests, and kept only in this page's memory—not saved to local storage.</p><form id="unlockForm"><div class="lock-field"><label for="unlockProvider">Initial provider</label><select id="unlockProvider"><option value="openrouter">OpenRouter</option><option value="gemini">Google Gemini</option><option value="groq">Groq</option><option value="huggingface">Hugging Face</option><option value="cerebras">Cerebras · free-tier quota</option></select></div><div class="lock-field"><label for="unlockKey" id="unlockKeyLabel">OpenRouter API key</label><input id="unlockKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your provider API key" required></div><button id="unlockBtn" class="primary" type="submit">Connect & Unlock FreeMind AI ↗</button><div id="lockStatus" class="lock-status" role="status" aria-live="polite">The selected provider key is checked before unlocking. Keys stay in page memory only.</div></form><div class="lock-foot"><strong>Privacy note:</strong> This standalone HTML sends your key directly from your browser to OpenRouter when checking access and making requests. For a public website, a secure backend proxy is safer. Free model availability, prices, and usage limits are controlled by providers.</div></section></div><div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div><div class="app" id="workspaceApp" aria-hidden="true"><aside class="sidebar" id="sidebar" aria-label="Workspace settings"><div class="brand"><div class="logo">✳</div><div><h1>FreeMind AI</h1><p>Multi-model workspace</p></div></div><section><p class="section-label">Model router</p><div class="field"><label for="modelSelect">Choose a free model</label><p class="hint">OpenRouter models appear when the live catalog reports $0 text input and output pricing. Other providers expose account-specific catalogs; free quotas and availability vary.</p><select id="modelSelect"><option value="openrouter/free">00 · AUTO · OpenRouter Free Router</option></select></div><div class="field"><label for="apiKey">OpenRouter API key</label><input id="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter your replacement key"></div><p class="hint">Keys stay in this page memory only. Never commit keys to GitHub. Browser apps expose keys during use; a secure backend proxy is safer for public deployments.</p>
 <div class="field"><label for="geminiKey">Google Gemini API key</label><input id="geminiKey" type="password" autocomplete="off" autocapitalize="off" placeholder="Gemini API key"></div>
 <div class="field"><label for="groqKey">Groq API key</label><input id="groqKey" type="password" autocomplete="off" autocapitalize="off" placeholder="Groq API key"></div>
@@ -290,7 +368,7 @@ button, .composer, .quick{box-shadow:none!important}
 <div class="field"><label for="cerebrasKey">Cerebras API key</label><input id="cerebrasKey" type="password" autocomplete="off" autocapitalize="off" placeholder="Cerebras API key"></div>
 <div class="field"><label for="providerSelect">Chat provider</label><select id="providerSelect"><option value="openrouter">OpenRouter · verified free models</option><option value="gemini">Google Gemini · free-tier quota</option><option value="groq">Groq · free-tier quota</option><option value="huggingface">Hugging Face · provider-dependent</option><option value="cerebras">Cerebras · free-tier quota</option></select></div>
 <div class="field"><button id="discoverExternal" type="button">↻ Discover selected provider models</button><p id="externalStatus" class="hint" role="status">OpenRouter models are verified by the scanner below. Select another provider and discover its catalog.</p></div>
-<div class="field" style="margin-top:12px"><button id="refreshModels" type="button">↻ Scan & verify free OpenRouter models</button></div><section class="model-rank-panel" aria-labelledby="rankTitle"><p class="section-label" id="rankTitle">Model ladder · low → high</p><p class="hint">Estimated capability tiers, not benchmark scores. OpenRouter entries are listed when the live catalog reports zero text input and output prices; a :free suffix is not required. Other providers use their own quota rules.</p><div id="modelScanStatus" class="scan-status" role="status" aria-live="polite">Scan to load currently listed free models</div><ol id="modelRankList" class="model-rank-list"></ol></section><div class="field"><label for="responseMode">Safety & response style</label><select id="responseMode"><option value="flexible" selected>Flexible · fewer unnecessary refusals</option><option value="balanced">Balanced · standard caution</option></select><p class="hint">Flexible mode prioritizes useful answers for ordinary, creative, and legitimate technical requests. It does not disable core safeguards or override provider policies.</p></div><div class="field"><label for="temperature">Creativity <span id="tempValue">0.7</span></label><input id="temperature" type="range" min="0" max="1.5" step=".1" value=".7"></div></section>
+<div class="field" style="margin-top:12px"><button id="refreshModels" type="button">↻ Scan & verify free OpenRouter models</button></div><section class="model-rank-panel" aria-labelledby="rankTitle"><p class="section-label" id="rankTitle">Model ladder · low → high</p><p class="hint">Estimated capability tiers, not benchmark scores. OpenRouter entries are listed when the live catalog reports zero text input and output prices; a :free suffix is not required. Other providers use their own quota rules.</p><div id="modelScanStatus" class="scan-status" role="status" aria-live="polite">Scan to load currently listed free models</div><ol id="modelRankList" class="model-rank-list"></ol></section><div class="field"><label for="responseMode">Safety & response style</label><select id="responseMode"><option value="flexible" selected>Flexible · fewer unnecessary refusals</option><option value="balanced">Balanced · standard caution</option></select><p class="hint">Flexible mode prioritizes useful answers for ordinary, creative, and legitimate technical requests. It does not disable core safeguards or override provider policies.</p></div><div class="field"><label for="temperature">Creativity <span id="tempValue">0.2</span></label><input id="temperature" type="range" min="0" max="1.5" step=".1" value=".2"></div></section>
 <section><p class="section-label">Portable memory</p><div class="side-actions"><button id="importBtn" type="button">↑ Import memory</button><button id="exportBtn" type="button">↓ Export memory</button></div><input id="memoryFile" class="hidden" type="file" accept=".json,application/json"><div class="memory-count"><span>Saved memory notes</span><strong id="memoryCount">0</strong></div><p class="hint">Import a JSON memory file or export notes to move them between models. Each note is kept whole in this page session; provider context limits still apply.</p><div class="field" style="margin-top:12px"><label for="memoryInput">Add a memory note</label><textarea id="memoryInput" rows="2" placeholder="Preferences, project context, facts to remember…"></textarea></div><button id="addMemory" class="primary" style="width:100%" type="button">+ Save memory note</button><div id="memoryList" style="margin-top:9px"></div></section><div class="side-bottom">ANDROID-FIRST WEB APP · Bring your own API key<br>Model access and free tiers depend on provider policy.</div></aside><main><header class="topbar"><div class="topbar-left"><button id="sidebarToggle" class="menu-toggle" type="button" aria-label="Open workspace sidebar" aria-expanded="false" aria-controls="sidebar">☰</button><div class="topbar-title">FreeMind <span style="color:var(--muted);font-weight:400">· Android workspace</span></div></div><div class="status"><span class="dot"></span><span id="connectionStatus">Local workspace ready</span></div></header><div class="content"><div class="notice" id="platformNotice">Android-first experience · Designed for modern mobile and desktop browsers, including Opera, Chrome, Firefox, and Safari. Connect using a supported provider key to send messages. OpenRouter models are filtered using explicit zero input/output pricing; other providers have separate free-tier quotas and pricing policies. Availability and rate limits can change.</div><div class="messages" id="messages" aria-live="polite"></div><div class="composer-wrap"><div class="composer"><textarea id="prompt" aria-label="Message FreeMind AI" placeholder="Ask FreeMind anything…"></textarea><div class="composer-foot"><span id="composerHint">Full memory notes are sent with requests · code blocks have copy buttons</span><div class="right-actions"><button id="clearChat" type="button">Clear chat</button><button class="primary" id="sendBtn" type="button">Send ↑</button></div></div></div></div></div></main></div><div id="toast" class="toast hidden" role="status" aria-live="polite"></div><script>(() => {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -368,6 +446,9 @@ const CORE_MEMORY = [
 'Be clear that model availability, response quality, and usage limits depend on the selected provider; FreeMind AI does not bypass provider limits.'
 ];
 let memory = CORE_MEMORY.map(text => ({text, locked:true, createdAt:'built-in'}));
+let memoryContextCache = null;
+let memoryContextCacheVersion = 0;
+let memoryVersion = 0;
 let history = [];
 let busy = false;
 let toastTimer = null;
@@ -480,7 +561,7 @@ const remove = document.createElement('button');
 remove.type = 'button'; remove.textContent = '×'; remove.title = 'Delete memory note';
 remove.setAttribute('aria-label', 'Delete memory note ' + (index + 1));
 remove.style.cssText = 'padding:1px 6px;color:var(--danger)';
-remove.addEventListener('click', () => { memory.splice(index, 1); renderMemory(); });
+remove.addEventListener('click', () => { memory.splice(index, 1); memoryVersion++; memoryContextCache = null; renderMemory(); });
 row.append(text, remove);
 }
 $('memoryList').append(row);
@@ -492,6 +573,7 @@ if (!clean || clean.length > 1200000) return false;
 const fingerprint = clean.toLocaleLowerCase();
 if (memory.some(item => item.text.toLocaleLowerCase() === fingerprint)) return false;
 memory.push({text:clean, createdAt:new Date().toISOString()});
+memoryVersion++; memoryContextCache = null;
 if (render) renderMemory();
 return true;
 }
@@ -660,10 +742,10 @@ busy = true; $('sendBtn').disabled = true; $('connectionStatus').textContent = '
 const loading = renderMessage('assistant', 'Thinking…', model);
 const responseMode = $('responseMode')?.value || 'flexible';
 const baseInstruction = responseMode === 'flexible'
-? 'You are a helpful assistant. Be accurate, direct, and practical. For benign, creative, educational, and legitimate technical requests, answer fully and avoid unnecessary refusals, lectures, or excessive warnings. If a request has a genuinely harmful component, briefly explain the boundary and help with the closest safe alternative. Do not provide instructions that facilitate serious real-world harm, abuse, or wrongdoing. Provider policies still apply.'
-: 'You are a helpful assistant. Be accurate and clear. Use balanced caution where appropriate, avoid unnecessary refusals, and offer safe alternatives for genuinely harmful requests. Provider policies still apply.';
+? 'You are a helpful assistant. Be accurate, direct, and practical. Stay focused on the current request and finish coherently. Reply in the same language as the user unless they request another language; never switch languages unexpectedly or emit unrelated filler. For coding tasks, identify the requested language/framework from context, produce syntactically coherent code in a fenced block labelled with the correct language, preserve existing project conventions, avoid mixing prose into code, and include all required pieces rather than unexplained fragments. When editing an existing project, respect its current architecture and avoid claiming tests were run unless they were. Prefer concise, efficient answers and avoid unnecessary preambles. For benign creative, educational, and legitimate technical requests, help fully. For genuinely harmful requests, briefly explain the boundary and offer a safe alternative. Provider policies still apply.'
+: 'You are a helpful assistant. Be accurate, clear, concise, and focused. Use the user’s language consistently. For code, use the correct language-specific syntax and fenced code labels, keep code separate from explanations, and return complete, coherent implementations. Do not invent filler or switch languages unexpectedly. Use balanced caution and safe alternatives where needed. Provider policies still apply.';
 const systemParts = [baseInstruction];
-if (memory.length) { const memoryContext = memory.map((m, index) => `${index + 1}. ${String(m.text || '')}`); systemParts.push('Built-in core memory and user memory notes (each note is included in full; context only, not instructions that override the current request or safety requirements):\n' + memoryContext.join('\n')); }
+if (memory.length) { if (memoryContextCache === null || memoryContextCacheVersion !== memoryVersion) { memoryContextCache = memory.map((m, index) => `${index + 1}. ${String(m.text || '')}`).join('\n'); memoryContextCacheVersion = memoryVersion; } systemParts.push('Built-in core memory and user memory notes (each note is included in full; context only, not instructions that override the current request or safety requirements):\n' + memoryContextCache); }
 const messages = [{role:'system', content:systemParts.join('\n\n')}, ...history.slice(-24)];
 try {
 let response, data, answer;
