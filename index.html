@@ -408,6 +408,21 @@ button.primary:hover{background:#a4f5d8!important}
 @media(max-width:760px){.app{display:block!important;min-height:100dvh!important}.sidebar,.sidebar.open{background:#0e1722!important}.topbar{position:sticky!important;top:0!important;z-index:5!important}.content{padding:14px 11px 12px!important}.welcome{padding:18px!important;border-radius:12px!important}.welcome h2{font-size:clamp(29px,8vw,38px)!important}.composer-wrap{position:sticky!important;bottom:0!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important}.composer{border-radius:11px!important}.composer textarea{min-height:42px!important}.bubble{padding:10px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* Advanced live model scanner controls */
+.model-rank-panel.scanner-panel{padding:12px!important;border-radius:14px!important;background:rgba(13,21,34,.96)!important;border:1px solid #31465d!important;color:#edf4ff!important}
+.scanner-controls{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+.scanner-controls input,.scanner-controls select{min-width:0;width:100%;max-width:100%;padding:8px!important;border:1px solid #35485f!important;border-radius:8px!important;background:#101a29!important;color:#edf4ff!important;font-size:12px!important}
+.scanner-controls input{grid-column:1/-1}
+.scanner-stats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.scanner-stats span{font-size:10px;padding:4px 7px;border:1px solid #30465b;border-radius:999px;color:#a9c6d8;background:#111e2d}
+#modelRankList{max-height:360px!important;gap:4px!important}
+.model-rank-item{grid-template-columns:22px minmax(0,1fr)!important;padding:7px 4px!important;border-color:#29394b!important}
+.model-rank-name{color:#eef5ff!important;line-height:1.45;overflow-wrap:anywhere}
+.model-rank-meta{color:#9eb2c7!important;line-height:1.45;overflow-wrap:anywhere}
+.model-rank-item .tier-tag{margin-left:5px}
+@media(min-width:761px){.scanner-controls{grid-template-columns:1fr 1fr}.scanner-controls input{grid-column:1/-1}}
+@media(max-width:760px){.scanner-controls{grid-template-columns:1fr 1fr}.scanner-controls input{grid-column:1/-1}#modelRankList{max-height:300px!important}}
 </style></head><body class="locked"><div id="wallpaperLayer" aria-hidden="true"><div id="wallpaperShade"></div></div><div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><section class="lock-card"><div class="lock-brand"><div class="lock-logo">✳</div><div><strong>FreeMind AI</strong><small>Android Edition · Secure launch</small></div></div><div class="lock-kicker">Your models. Your control.</div><h1 id="lockTitle">Unlock your<br><span>AI workspace.</span></h1><p class="lock-copy">Enter your own OpenRouter API key to unlock FreeMind AI. The key is checked with OpenRouter, used for your requests, and kept only in this page's memory—not saved to local storage.</p><form id="unlockForm"><div class="lock-field"><label for="unlockProvider">Initial provider</label><select id="unlockProvider"><option value="openrouter">OpenRouter</option><option value="gemini">Google Gemini</option><option value="groq">Groq</option><option value="huggingface">Hugging Face</option><option value="cerebras">Cerebras · free-tier quota</option></select></div><div class="lock-field"><label for="unlockKey" id="unlockKeyLabel">OpenRouter API key</label><input id="unlockKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your provider API key" required></div><button id="unlockBtn" class="primary" type="submit">Connect & Unlock FreeMind AI ↗</button><div id="lockStatus" class="lock-status" role="status" aria-live="polite">The selected provider key is checked before unlocking. Keys stay in page memory only.</div></form><div class="lock-foot"><strong>Privacy note:</strong> This standalone HTML sends your key directly from your browser to OpenRouter when checking access and making requests. For a public website, a secure backend proxy is safer. Free model availability, prices, and usage limits are controlled by providers.</div></section></div><div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div><div class="app" id="workspaceApp" aria-hidden="true"><aside class="sidebar" id="sidebar" aria-label="Workspace settings"><div class="brand"><div class="logo">✳</div><div><h1>FreeMind AI</h1><p>Multi-model workspace</p></div></div><section><p class="section-label">Model router</p><div class="field"><label for="modelSelect">Choose a free model</label><p class="hint">OpenRouter models appear when the live catalog reports $0 text input and output pricing. Other providers expose account-specific catalogs; free quotas and availability vary.</p><select id="modelSelect"><option value="openrouter/free">00 · AUTO · OpenRouter Free Router</option></select></div><div class="field"><label for="apiKey">OpenRouter API key</label><input id="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter your replacement key"></div><p class="hint">Keys stay in this page memory only. Never commit keys to GitHub. Browser apps expose keys during use; a secure backend proxy is safer for public deployments.</p>
 <div class="field"><label for="geminiKey">Google Gemini API key</label><input id="geminiKey" type="password" autocomplete="off" autocapitalize="off" placeholder="Gemini API key"></div>
 <div class="field"><label for="groqKey">Groq API key</label><input id="groqKey" type="password" autocomplete="off" autocapitalize="off" placeholder="Groq API key"></div>
@@ -415,7 +430,7 @@ button.primary:hover{background:#a4f5d8!important}
 <div class="field"><label for="cerebrasKey">Cerebras API key</label><input id="cerebrasKey" type="password" autocomplete="off" autocapitalize="off" placeholder="Cerebras API key"></div>
 <div class="field"><label for="providerSelect">Chat provider</label><select id="providerSelect"><option value="openrouter">OpenRouter · verified free models</option><option value="gemini">Google Gemini · free-tier quota</option><option value="groq">Groq · free-tier quota</option><option value="huggingface">Hugging Face · provider-dependent</option><option value="cerebras">Cerebras · free-tier quota</option></select></div>
 <div class="field"><button id="discoverExternal" type="button">↻ Discover selected provider models</button><p id="externalStatus" class="hint" role="status">OpenRouter models are verified by the scanner below. Select another provider and discover its catalog.</p></div>
-<div class="field" style="margin-top:12px"><button id="refreshModels" type="button">↻ Scan & verify free OpenRouter models</button></div><section class="model-rank-panel" aria-labelledby="rankTitle"><p class="section-label" id="rankTitle">Model ladder · low → high</p><p class="hint">Estimated capability tiers, not benchmark scores. OpenRouter entries are listed when the live catalog reports zero text input and output prices; a :free suffix is not required. Other providers use their own quota rules.</p><div id="modelScanStatus" class="scan-status" role="status" aria-live="polite">Scan to load currently listed free models</div><ol id="modelRankList" class="model-rank-list"></ol></section><div class="field"><label for="responseMode">Safety & response style</label><select id="responseMode"><option value="flexible" selected>Flexible · fewer unnecessary refusals</option><option value="balanced">Balanced · standard caution</option></select><p class="hint">Flexible mode prioritizes useful answers for ordinary, creative, and legitimate technical requests. It does not disable core safeguards or override provider policies.</p></div><div class="field"><label for="temperature">Creativity <span id="tempValue">0.2</span></label><input id="temperature" type="range" min="0" max="1.5" step=".1" value=".2"></div></section>
+<div class="field" style="margin-top:12px"><button id="refreshModels" type="button">↻ Deep-scan OpenRouter catalog</button></div><section class="model-rank-panel scanner-panel" aria-labelledby="rankTitle"><p class="section-label" id="rankTitle">OpenRouter model intelligence</p><p class="hint">Scans the live model catalog, verifies explicit $0 input and output pricing, and lets you search by model, provider, capability, or modality. Rankings are estimates—not benchmarks—and free access can still be rate-limited.</p><div class="scanner-controls"><input id="modelSearch" type="search" placeholder="Search  models, families, IDs…" aria-label="Search scanned models"><select id="modelTierFilter" aria-label="Filter capability tier"><option value="all">All capability tiers</option><option value="BEST">Best estimate</option><option value="GOOD">Good estimate</option><option value="MEDIUM">Medium estimate</option><option value="LOW">Low estimate</option></select><select id="modelModalityFilter" aria-label="Filter model modality"><option value="all">All modalities</option><option value="text">Text</option><option value="vision">Vision / image</option><option value="audio">Audio</option><option value="video">Video</option></select><select id="modelSort" aria-label="Sort scanned models"><option value="best">Best estimate first</option><option value="small">Smaller models first</option><option value="context">Largest context first</option><option value="name">Name A–Z</option></select></div><div class="scanner-stats"><span id="scannerTotal">0 verified models</span><span id="scannerFiltered">0 shown</span><span id="scannerCatalogTotal">Catalog: not scanned</span></div><div id="modelScanStatus" class="scan-status" role="status" aria-live="polite">Scan to load currently listed free models</div><ol id="modelRankList" class="model-rank-list"></ol></section><div class="field"><label for="responseMode">Safety & response style</label><select id="responseMode"><option value="flexible" selected>Flexible · fewer unnecessary refusals</option><option value="balanced">Balanced · standard caution</option></select><p class="hint">Flexible mode prioritizes useful answers for ordinary, creative, and legitimate technical requests. It does not disable core safeguards or override provider policies.</p></div><div class="field"><label for="temperature">Creativity <span id="tempValue">0.2</span></label><input id="temperature" type="range" min="0" max="1.5" step=".1" value=".2"></div></section>
 <section><p class="section-label">Portable memory</p><div class="side-actions"><button id="importBtn" type="button">↑ Import memory</button><button id="exportBtn" type="button">↓ Export memory</button></div><input id="memoryFile" class="hidden" type="file" accept=".json,application/json"><div class="memory-count"><span>Saved memory notes</span><strong id="memoryCount">0</strong></div><p class="hint">Import a JSON memory file or export notes to move them between models. Each note is kept whole in this page session; provider context limits still apply.</p><div class="field" style="margin-top:12px"><label for="memoryInput">Add a memory note</label><textarea id="memoryInput" rows="2" placeholder="Preferences, project context, facts to remember…"></textarea></div><button id="addMemory" class="primary" style="width:100%" type="button">+ Save memory note</button><div id="memoryList" style="margin-top:9px"></div></section><div class="side-bottom">ANDROID-FIRST WEB APP · Bring your own API key<br>Model access and free tiers depend on provider policy.</div></aside><main><header class="topbar"><div class="topbar-left"><button id="sidebarToggle" class="menu-toggle" type="button" aria-label="Open workspace sidebar" aria-expanded="false" aria-controls="sidebar">☰</button><div class="topbar-title">FreeMind <span style="color:var(--muted);font-weight:400">· Android workspace</span></div></div><div class="status"><span class="dot"></span><span id="connectionStatus">Local workspace ready</span></div></header><div class="content"><div class="notice" id="platformNotice">Android-first experience · Designed for modern mobile and desktop browsers, including Opera, Chrome, Firefox, and Safari. Connect using a supported provider key to send messages. OpenRouter models are filtered using explicit zero input/output pricing; other providers have separate free-tier quotas and pricing policies. Availability and rate limits can change.</div><div class="messages" id="messages" aria-live="polite"></div><div class="composer-wrap"><div class="composer"><textarea id="prompt" aria-label="Message FreeMind AI" placeholder="Ask FreeMind anything…"></textarea><div class="composer-foot"><span id="composerHint">Full memory notes are sent with requests · code blocks have copy buttons</span><div class="right-actions"><button id="clearChat" type="button">Clear chat</button><button class="primary" id="sendBtn" type="button">Send ↑</button></div></div></div></div></div></main></div><div id="toast" class="toast hidden" role="status" aria-live="polite"></div><script>(() => {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -467,25 +482,59 @@ score = Math.max(1, Math.min(10, Math.round(score)));
 const tier = score <= 2 ? 'LOW' : score <= 4 ? 'MEDIUM' : score <= 7 ? 'GOOD' : 'BEST';
 return {...model, score, tier, size: size || null};
 }
+function modelModalityText(model) {
+const raw = [model.architecture?.modality, ...(model.architecture?.input_modalities || []), ...(model.architecture?.output_modalities || []), model.description].filter(Boolean).join(' ').toLowerCase();
+const idName = String(model.id||'')+' '+String(model.name||'');
+return (raw+' '+idName).toLowerCase();
+}
 function renderModelRanking(models, scanned=false) {
-const ranked = models.filter(model => model.id !== 'openrouter/free').map(estimateModel).sort((a,b) => a.score-b.score || (a.name||a.id).localeCompare(b.name||b.id));
+const all = models.filter(model => model.id !== 'openrouter/free').map(estimateModel);
+const query = ($('modelSearch')?.value || '').trim().toLowerCase();
+const tier = $('modelTierFilter')?.value || 'all';
+const modality = $('modelModalityFilter')?.value || 'all';
+const sort = $('modelSort')?.value || 'best';
+let ranked = all.filter(model => {
+ const haystack = [model.id,model.name,model.description,model.owned_by,model.architecture?.modality,...(model.architecture?.input_modalities||[]),...(model.architecture?.output_modalities||[])].filter(Boolean).join(' ').toLowerCase();
+ if (query && !haystack.includes(query)) return false;
+ if (tier !== 'all' && model.tier !== tier) return false;
+ const modText=modelModalityText(model);
+ if (modality==='vision' && !/(vision|image|visual|multimodal|image->text|text\+image)/.test(modText)) return false;
+ if (modality==='audio' && !/(audio|speech|transcription|text-to-speech|asr)/.test(modText)) return false;
+ if (modality==='video' && !/(video)/.test(modText)) return false;
+ if (modality==='text' && /(audio|speech|video|vision|image)/.test(modText)) return false;
+ return true;
+});
+if (sort==='best') ranked.sort((a,b)=>b.score-a.score || Number(b.context_length||0)-Number(a.context_length||0) || String(a.name||a.id).localeCompare(String(b.name||b.id)));
+else if (sort==='small') ranked.sort((a,b)=>(a.size||9999)-(b.size||9999) || b.score-a.score || String(a.name||a.id).localeCompare(String(b.name||b.id)));
+else if (sort==='context') ranked.sort((a,b)=>Number(b.context_length||0)-Number(a.context_length||0) || b.score-a.score);
+else ranked.sort((a,b)=>String(a.name||a.id).localeCompare(String(b.name||b.id)));
 const list = $('modelRankList'); list.replaceChildren();
 ranked.forEach((model, index) => {
-const li = document.createElement('li'); li.className = 'model-rank-item';
-const num = document.createElement('span'); num.className = 'model-rank-num'; num.textContent = String(index+1).padStart(2,'0');
-const body = document.createElement('span');
-const name = document.createElement('span'); name.className = 'model-rank-name'; name.textContent = model.name || model.id;
-const tag = document.createElement('span'); tag.className = 'tier-tag tier-' + model.tier.toLowerCase(); tag.textContent = model.tier;
-name.append(tag);
-const meta = document.createElement('small'); meta.className = 'model-rank-meta';
-const ctx = model.context_length ? ' · ctx ' + Number(model.context_length).toLocaleString() : '';
-const modality = model.architecture?.modality ? ' · ' + model.architecture.modality : '';
-const availability = model.liveVerified ? 'LIVE :free listing' : 'not live-verified';
-meta.textContent = model.id + ' · score ' + model.score + '/10' + ctx + modality + ' · ' + availability;
-body.append(name, meta); li.append(num, body); list.append(li);
+ const li = document.createElement('li'); li.className = 'model-rank-item';
+ const num = document.createElement('span'); num.className = 'model-rank-num'; num.textContent = String(index+1).padStart(2,'0');
+ const body = document.createElement('span');
+ const name = document.createElement('span'); name.className = 'model-rank-name'; name.textContent = model.name || model.id;
+ const tag = document.createElement('span'); tag.className = 'tier-tag tier-' + model.tier.toLowerCase(); tag.textContent = model.tier; name.append(tag);
+ const meta = document.createElement('small'); meta.className = 'model-rank-meta';
+ const ctx = model.context_length ? ' · ctx '+Number(model.context_length).toLocaleString() : '';
+ const modalityText = [model.architecture?.modality,...(model.architecture?.input_modalities||[]),...(model.architecture?.output_modalities||[])].filter(Boolean).join('/') ;
+ const owner = model.owned_by ? ' · '+model.owned_by : '';
+ meta.textContent = model.id+' · estimate '+model.score+'/10'+ctx+(modalityText?' · '+modalityText:'')+owner+' · verified $0 input/output';
+ body.append(name,meta); li.append(num,body);
+ // Selecting a scanned result makes it the active model immediately.
+ li.tabIndex=0; li.setAttribute('role','button'); li.setAttribute('aria-label','Select '+(model.name||model.id));
+ const selectThis=()=>{const select=$('modelSelect');if([...select.options].some(o=>o.value===model.id)){select.value=model.id;showToast('Selected '+(model.name||model.id));}else{showToast('Model is not selectable for the current provider.');}};
+ li.addEventListener('click',selectThis); li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectThis();}});
+ list.append(li);
 });
-$('modelScanStatus').textContent = (scanned ? 'Live scan: ' + models.filter(m=>m.liveVerified && m.zeroPriced).length + ' verified zero-priced models' : 'Scan to load currently listed zero-priced models') + ' · ordered lowest to highest';
+if ($('scannerTotal')) $('scannerTotal').textContent=all.length+' verified models';
+if ($('scannerFiltered')) $('scannerFiltered').textContent=ranked.length+' shown';
+if ($('scannerCatalogTotal') && scanned) $('scannerCatalogTotal').textContent='Catalog: '+(window.__fmCatalogCount||'—')+' models';
+$('modelScanStatus').textContent = scanned ? 'Live scan complete · explicit zero input and output pricing required · rankings are estimates' : 'Scan to load currently listed zero-priced models';
+if (!ranked.length && all.length) { const empty=document.createElement('li');empty.className='empty';empty.textContent='No models match these filters. Clear search or choose another filter.';list.append(empty); }
 }
+for (const id of ['modelSearch','modelTierFilter','modelModalityFilter','modelSort']) $(id)?.addEventListener('input',()=>renderModelRanking(scannedCatalog,scannedCatalog.length>0));
+
 const CORE_MEMORY = [
 'You are FreeMind AI, a multi-model chat interface supporting OpenRouter and additional provider APIs.',
 'Use the current conversation and available memory notes for continuity. If information is missing, ask rather than inventing personal details.',
@@ -927,46 +976,42 @@ document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
 showToast('Memory export created.');
 });
 $('refreshModels').addEventListener('click', async () => {
-const key = $('apiKey').value.trim();
-if (!key) { showToast('Add your OpenRouter API key in the sidebar first.'); if (isMobile()) setSidebar(true); $('apiKey').focus(); return; }
-const button = $('refreshModels'); button.disabled = true; button.textContent = 'Verifying free models…';
-$('modelScanStatus').textContent = 'Contacting OpenRouter model catalog…';
-try {
-const response = await fetch('https://openrouter.ai/api/v1/models', {headers:{'Authorization':'Bearer ' + key}});
-const data = await response.json();
-if (!response.ok) throw new Error(data?.error?.message || `HTTP ${response.status}`);
-if (!Array.isArray(data?.data)) throw new Error('OpenRouter returned an unexpected model catalog format.');
-// Strict cost verification: model must exist in this live response and explicitly report zero prompt AND completion prices.
-// Some genuinely zero-priced catalog entries may not use a :free suffix, so pricing metadata is the source of truth.
-// Missing pricing is NOT verified; no stale presets are merged.
-const free = (data.data || [])
-.filter(model => typeof model.id === 'string' && model.id.length > 0)
-.filter(model => {
-const p = model.pricing || {};
-return p.prompt != null && p.completion != null &&
-Number.isFinite(Number(p.prompt)) && Number.isFinite(Number(p.completion)) &&
-Number(p.prompt) === 0 && Number(p.completion) === 0;
-})
-.map(model => ({...model, name:model.name || STARTER_RANKS.get(model.id)?.name || model.id, liveVerified:true, zeroPriced:true}));
-const previous = selectedModel();
-externalCatalogs.openrouter = [{id:'openrouter/free',name:'OpenRouter: Auto Free Model'}, ...free];
-if ($('providerSelect').value === 'openrouter') renderProviderModels('openrouter', previous);
-const ranked = free.map(estimateModel).sort((a,b)=>a.score-b.score || ((STARTER_RANKS.get(a.id)?.priority ?? 9999) - (STARTER_RANKS.get(b.id)?.priority ?? 9999)) || (a.name||a.id).localeCompare(b.name||b.id));
-const groups = [
-{key:'LOW',label:'01 · LOW capability estimate'},
-{key:'MEDIUM',label:'02 · MEDIUM capability estimate'},
-{key:'GOOD',label:'03 · GOOD capability estimate'},
-{key:'BEST',label:'04 · BEST capability estimate'}
-];
-scannedCatalog = free;
-renderModelRanking(free, true);
-const verifiedCount = free.filter(model=>model.liveVerified).length;
-const restored = free.filter(model => STARTER_RANKS.has(model.id)).length;
-showToast(`Verified ${verifiedCount} zero-priced models; ${restored} previous starter models passed today's live checks.`);
-} catch (err) {
-$('modelScanStatus').textContent = 'Scan failed · no new models verified; retry the live scan';
-showToast('Could not scan models: ' + (err?.message || 'Unknown error'));
-} finally { button.disabled = false; button.textContent = '↻ Scan & verify free models'; }
+ const key=$('apiKey').value.trim();
+ if(!key){showToast('Add your OpenRouter API key in the sidebar first.');if(isMobile())setSidebar(true);$('apiKey').focus();return;}
+ const button=$('refreshModels');button.disabled=true;button.textContent='Scanning catalog…';
+ $('modelScanStatus').textContent='Fetching OpenRouter catalog and checking each model’s pricing…';
+ try {
+  const response=await fetch('https://openrouter.ai/api/v1/models',{headers:{Authorization:'Bearer '+key},cache:'no-store'});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data?.error?.message||'HTTP '+response.status);
+  if(!Array.isArray(data?.data))throw new Error('OpenRouter returned an unexpected catalog format.');
+  const catalog=data.data.filter(model=>typeof model.id==='string'&&model.id.length>0);
+  window.__fmCatalogCount=catalog.length;
+  const parsePrice=value=>{
+   if(value===null||value===undefined||String(value).trim()==='')return null;
+   const normalized=String(value).trim().replace(/^\$/,'');
+   const n=Number(normalized);return Number.isFinite(n)&&n>=0?n:null;
+  };
+  // No suffix-only guessing: a model is verified free only if live metadata explicitly prices BOTH text input and output at zero.
+  const free=catalog.filter(model=>{
+   const p=model.pricing||{};const input=parsePrice(p.prompt);const output=parsePrice(p.completion);
+   return input===0&&output===0;
+  }).map(model=>({...model,name:model.name||STARTER_RANKS.get(model.id)?.name||model.id,liveVerified:true,zeroPriced:true}));
+  const previous=selectedModel();
+  externalCatalogs.openrouter=[{id:'openrouter/free',name:'OpenRouter: Auto Free Model'},...free];
+  scannedCatalog=free;
+  if($('providerSelect').value==='openrouter')renderProviderModels('openrouter',previous);
+  // Surface catalog-wide diagnostic counts so users can see why catalog size differs from free count.
+  const missingPricing=catalog.filter(m=>parsePrice(m.pricing?.prompt)===null||parsePrice(m.pricing?.completion)===null).length;
+  const pricedNonfree=catalog.length-free.length-missingPricing;
+  $('modelScanStatus').textContent=`Scan complete: ${catalog.length} catalog models · ${free.length} verified $0 input/output · ${Math.max(0,pricedNonfree)} priced models excluded · ${missingPricing} with missing/unreadable prices excluded.`;
+  if($('scannerCatalogTotal'))$('scannerCatalogTotal').textContent='Catalog: '+catalog.length+' models';
+  renderModelRanking(free,true);
+  showToast(`Scanned ${catalog.length} models; ${free.length} have verified zero input/output pricing.`);
+ }catch(err){
+  $('modelScanStatus').textContent='Scan failed · existing results retained. Check connection, key, and browser access.';
+  showToast('Could not scan models: '+(err?.message||'Unknown error'));
+ }finally{button.disabled=false;button.textContent='↻ Deep-scan OpenRouter catalog';}
 });
 const promptBox = $('prompt');
 promptBox.addEventListener('focus', () => {
