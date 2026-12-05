@@ -104,7 +104,7 @@ main{background:transparent!important}.topbar{position:sticky;top:0;z-index:5;ba
 .model-rank-panel{background:rgba(16,25,40,.7)!important;border:1px solid var(--line)!important;border-radius:14px!important}.model-rank-name{color:var(--text)!important}.model-rank-meta,.scan-status{color:var(--muted)!important}.model-rank-item{border-color:var(--line)!important}.tier-tag{border-radius:999px!important}
 .lock-screen{background:linear-gradient(135deg,#080d17,#111b2b)!important}.lock-card{background:rgba(17,26,42,.95)!important;color:var(--text)!important;border:1px solid var(--line)!important;border-radius:24px!important;box-shadow:0 30px 100px #0007!important;backdrop-filter:blur(24px)}.lock-card h1,.lock-card strong{color:var(--text)!important}.lock-card h1 span{color:var(--accent)!important}.lock-copy,.lock-foot{color:var(--muted)!important}.lock-kicker{color:var(--accent)!important}
 .code-panel{border-radius:13px!important;border-color:#4c806d!important;box-shadow:0 12px 28px #0003!important}.copy-code-btn,.copy-response-btn{border-radius:8px!important}
-.wallpaper-settings{border:1px solid var(--line);border-radius:15px;padding:12px;background:rgba(17,27,42,.58)}.wallpaper-preview{height:74px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(135deg,#1c3941,#202644);background-size:cover;background-position:center;margin:8px 0;display:flex;align-items:center;justify-content:center;color:#dbe8f4;font-size:11px;overflow:hidden}.wallpaper-actions{display:flex;gap:7px}.wallpaper-actions button{flex:1;font-size:12px}
+.wallpaper-actions button{flex:1;font-size:12px}
 .side-bottom{border-color:var(--line)!important}
 @media(max-width:760px){.app{display:block!important}.sidebar{width:min(90vw,370px)!important;background:rgba(8,14,25,.97)!important}.topbar{padding:8px 12px!important;min-height:54px!important}.content{padding:15px 12px 20px!important}.composer-wrap{padding:10px 10px calc(12px + env(safe-area-inset-bottom))!important}.welcome{border-radius:19px!important}.welcome h2{font-size:35px!important}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
@@ -152,7 +152,29 @@ main{background:transparent!important}.topbar{position:sticky;top:0;z-index:5;ba
   #sidebarBackdrop.show { z-index:1000 !important; pointer-events:auto !important; }
   #sidebar.open { pointer-events:auto !important; }
 }
-@media(max-width:760px){#sidebar input,#sidebar select,#sidebar textarea,#sidebar .wallpaper-settings{touch-action:pan-y;max-width:100%}#sidebar .field{flex:0 0 auto}}
+@media(max-width:760px){#sidebar input,#sidebar select,#sidebar textarea{touch-action:pan-y;max-width:100%}#sidebar .field{flex:0 0 auto}}
+
+/* Final compatibility patch: shadow-free surfaces and reliable desktop sidebar scrolling. */
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+@media (min-width:761px){
+  html,body{min-height:100%;height:auto;overflow-x:hidden}
+  .app,#workspaceApp{align-items:start!important;min-height:100vh;min-height:100dvh}
+  #sidebar.sidebar{
+    position:sticky!important;top:0!important;align-self:start!important;
+    height:100vh!important;height:100dvh!important;
+    min-height:0!important;max-height:100vh!important;max-height:100dvh!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    overscroll-behavior-y:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+    scrollbar-width:thin;box-shadow:none!important
+  }
+  main{min-width:0;min-height:100vh;min-height:100dvh}
+}
+@media (max-width:760px){
+  #sidebar.sidebar,#sidebar.sidebar.open{box-shadow:none!important}
+  #sidebarBackdrop.show{box-shadow:none!important}
+}
+
 </style></head><body class="locked"><div id="wallpaperLayer" aria-hidden="true"><div id="wallpaperShade"></div></div><div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><section class="lock-card"><div class="lock-brand"><div class="lock-logo">✳</div><div><strong>FreeMind AI</strong><small>Android Edition · Secure launch</small></div></div><div class="lock-kicker">Your models. Your control.</div><h1 id="lockTitle">Unlock your<br><span>AI workspace.</span></h1><p class="lock-copy">Enter your own OpenRouter API key to unlock FreeMind AI. The key is checked with OpenRouter, used for your requests, and kept only in this page's memory—not saved to local storage.</p><form id="unlockForm"><div class="lock-field"><label for="unlockProvider">Initial provider</label><select id="unlockProvider"><option value="openrouter">OpenRouter</option><option value="gemini">Google Gemini</option><option value="groq">Groq</option><option value="huggingface">Hugging Face</option><option value="cerebras">Cerebras · free-tier quota</option></select></div><div class="lock-field"><label for="unlockKey" id="unlockKeyLabel">OpenRouter API key</label><input id="unlockKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your provider API key" required></div><button id="unlockBtn" class="primary" type="submit">Connect & Unlock FreeMind AI ↗</button><div id="lockStatus" class="lock-status" role="status" aria-live="polite">The selected provider key is checked before unlocking. Keys stay in page memory only.</div></form><div class="lock-foot"><strong>Privacy note:</strong> This standalone HTML sends your key directly from your browser to OpenRouter when checking access and making requests. For a public website, a secure backend proxy is safer. Free model availability, prices, and usage limits are controlled by providers.</div></section></div><div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div><div class="app" id="workspaceApp" aria-hidden="true"><aside class="sidebar" id="sidebar" aria-label="Workspace settings"><div class="brand"><div class="logo">✳</div><div><h1>FreeMind AI</h1><p>Multi-model workspace</p></div></div><section><p class="section-label">Model router</p><div class="field"><label for="modelSelect">Choose a free model</label><p class="hint">OpenRouter models appear when the live catalog reports $0 text input and output pricing. Other providers expose account-specific catalogs; free quotas and availability vary.</p><select id="modelSelect"><option value="openrouter/free">00 · AUTO · OpenRouter Free Router</option></select></div><div class="field"><label for="apiKey">OpenRouter API key</label><input id="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter your replacement key"></div><p class="hint">Keys stay in this page memory only. Never commit keys to GitHub. Browser apps expose keys during use; a secure backend proxy is safer for public deployments.</p>
 <div class="field"><label for="geminiKey">Google Gemini API key</label><input id="geminiKey" type="password" autocomplete="off" autocapitalize="off" placeholder="Gemini API key"></div>
 <div class="field"><label for="groqKey">Groq API key</label><input id="groqKey" type="password" autocomplete="off" autocapitalize="off" placeholder="Groq API key"></div>
@@ -161,7 +183,7 @@ main{background:transparent!important}.topbar{position:sticky;top:0;z-index:5;ba
 <div class="field"><label for="providerSelect">Chat provider</label><select id="providerSelect"><option value="openrouter">OpenRouter · verified free models</option><option value="gemini">Google Gemini · free-tier quota</option><option value="groq">Groq · free-tier quota</option><option value="huggingface">Hugging Face · provider-dependent</option><option value="cerebras">Cerebras · free-tier quota</option></select></div>
 <div class="field"><button id="discoverExternal" type="button">↻ Discover selected provider models</button><p id="externalStatus" class="hint" role="status">OpenRouter models are verified by the scanner below. Select another provider and discover its catalog.</p></div>
 <div class="field" style="margin-top:12px"><button id="refreshModels" type="button">↻ Scan & verify free OpenRouter models</button></div><section class="model-rank-panel" aria-labelledby="rankTitle"><p class="section-label" id="rankTitle">Model ladder · low → high</p><p class="hint">Estimated capability tiers, not benchmark scores. OpenRouter entries are listed when the live catalog reports zero text input and output prices; a :free suffix is not required. Other providers use their own quota rules.</p><div id="modelScanStatus" class="scan-status" role="status" aria-live="polite">Scan to load currently listed free models</div><ol id="modelRankList" class="model-rank-list"></ol></section><div class="field"><label for="responseMode">Safety & response style</label><select id="responseMode"><option value="flexible" selected>Flexible · fewer unnecessary refusals</option><option value="balanced">Balanced · standard caution</option></select><p class="hint">Flexible mode prioritizes useful answers for ordinary, creative, and legitimate technical requests. It does not disable core safeguards or override provider policies.</p></div><div class="field"><label for="temperature">Creativity <span id="tempValue">0.7</span></label><input id="temperature" type="range" min="0" max="1.5" step=".1" value=".7"></div></section>
-<section><p class="section-label">Appearance</p><div class="wallpaper-settings"><label for="wallpaperFile">Custom wallpaper · image, GIF, or video</label><input id="wallpaperFile" type="file" accept="image/*,video/*" style="margin-top:7px"><div id="wallpaperPreview" class="wallpaper-preview">Default animated-ready background</div><div class="field"><label for="wallpaperUrl">Or use a media URL</label><input id="wallpaperUrl" type="url" inputmode="url" placeholder="https://example.com/wallpaper.gif"></div><div class="field"><label for="wallpaperType">URL media type</label><select id="wallpaperType"><option value="image">Image / GIF</option><option value="video">Video (MP4 / WebM)</option></select></div><div class="wallpaper-actions"><button id="applyWallpaperUrl" type="button">Apply URL</button><button id="clearWallpaper" type="button">Reset</button></div><p class="hint">Uploaded media works in this tab. URLs are remembered on this device; use a direct, publicly accessible media URL. Video autoplay may be restricted by browser settings or the media host.</p></div></section><section><p class="section-label">Portable memory</p><div class="side-actions"><button id="importBtn" type="button">↑ Import memory</button><button id="exportBtn" type="button">↓ Export memory</button></div><input id="memoryFile" class="hidden" type="file" accept=".json,application/json"><div class="memory-count"><span>Saved memory notes</span><strong id="memoryCount">0</strong></div><p class="hint">Import a JSON memory file or export notes to move them between models. Each note is kept whole in this page session; provider context limits still apply.</p><div class="field" style="margin-top:12px"><label for="memoryInput">Add a memory note</label><textarea id="memoryInput" rows="2" placeholder="Preferences, project context, facts to remember…"></textarea></div><button id="addMemory" class="primary" style="width:100%" type="button">+ Save memory note</button><div id="memoryList" style="margin-top:9px"></div></section><div class="side-bottom">ANDROID-FIRST WEB APP · Bring your own API key<br>Model access and free tiers depend on provider policy.</div></aside><main><header class="topbar"><div class="topbar-left"><button id="sidebarToggle" class="menu-toggle" type="button" aria-label="Open workspace sidebar" aria-expanded="false" aria-controls="sidebar">☰</button><div class="topbar-title">FreeMind <span style="color:var(--muted);font-weight:400">· Android workspace</span></div></div><div class="status"><span class="dot"></span><span id="connectionStatus">Local workspace ready</span></div></header><div class="content"><div class="notice" id="platformNotice">Android-first experience · Designed for modern mobile and desktop browsers, including Opera, Chrome, Firefox, and Safari. Connect using a supported provider key to send messages. OpenRouter models are filtered using explicit zero input/output pricing; other providers have separate free-tier quotas and pricing policies. Availability and rate limits can change.</div><div class="messages" id="messages" aria-live="polite"></div><div class="composer-wrap"><div class="composer"><textarea id="prompt" aria-label="Message FreeMind AI" placeholder="Ask FreeMind anything…"></textarea><div class="composer-foot"><span id="composerHint">Full memory notes are sent with requests · code blocks have copy buttons</span><div class="right-actions"><button id="clearChat" type="button">Clear chat</button><button class="primary" id="sendBtn" type="button">Send ↑</button></div></div></div></div></div></main></div><div id="toast" class="toast hidden" role="status" aria-live="polite"></div><script>(() => {
+<section><p class="section-label">Portable memory</p><div class="side-actions"><button id="importBtn" type="button">↑ Import memory</button><button id="exportBtn" type="button">↓ Export memory</button></div><input id="memoryFile" class="hidden" type="file" accept=".json,application/json"><div class="memory-count"><span>Saved memory notes</span><strong id="memoryCount">0</strong></div><p class="hint">Import a JSON memory file or export notes to move them between models. Each note is kept whole in this page session; provider context limits still apply.</p><div class="field" style="margin-top:12px"><label for="memoryInput">Add a memory note</label><textarea id="memoryInput" rows="2" placeholder="Preferences, project context, facts to remember…"></textarea></div><button id="addMemory" class="primary" style="width:100%" type="button">+ Save memory note</button><div id="memoryList" style="margin-top:9px"></div></section><div class="side-bottom">ANDROID-FIRST WEB APP · Bring your own API key<br>Model access and free tiers depend on provider policy.</div></aside><main><header class="topbar"><div class="topbar-left"><button id="sidebarToggle" class="menu-toggle" type="button" aria-label="Open workspace sidebar" aria-expanded="false" aria-controls="sidebar">☰</button><div class="topbar-title">FreeMind <span style="color:var(--muted);font-weight:400">· Android workspace</span></div></div><div class="status"><span class="dot"></span><span id="connectionStatus">Local workspace ready</span></div></header><div class="content"><div class="notice" id="platformNotice">Android-first experience · Designed for modern mobile and desktop browsers, including Opera, Chrome, Firefox, and Safari. Connect using a supported provider key to send messages. OpenRouter models are filtered using explicit zero input/output pricing; other providers have separate free-tier quotas and pricing policies. Availability and rate limits can change.</div><div class="messages" id="messages" aria-live="polite"></div><div class="composer-wrap"><div class="composer"><textarea id="prompt" aria-label="Message FreeMind AI" placeholder="Ask FreeMind anything…"></textarea><div class="composer-foot"><span id="composerHint">Full memory notes are sent with requests · code blocks have copy buttons</span><div class="right-actions"><button id="clearChat" type="button">Clear chat</button><button class="primary" id="sendBtn" type="button">Send ↑</button></div></div></div></div></div></main></div><div id="toast" class="toast hidden" role="status" aria-live="polite"></div><script>(() => {
 'use strict';
 const $ = id => document.getElementById(id);
 // Legacy starter IDs are retained as PRIORITY CANDIDATES, never trusted as proof of free access.
@@ -695,50 +717,7 @@ if (!/Android/i.test(ua)) {
 $('platformNotice').textContent = 'Android-first experience · This preview remains usable for testing, but the layout is responsive across modern browsers, including Opera, Chrome, Firefox, and Safari. Connect using your own OpenRouter key to send messages. OpenRouter models with explicit zero input/output prices are selectable after scanning. Availability and rate limits can change.';
 }
 // Polyglot Lab: preview and export starter files that connect through REST/JSON or FFI.
-// Custom wallpaper: local uploads remain available for this tab; direct URLs persist locally.
-let wallpaperObjectUrl = null;
-function setWallpaperMedia(url, kind, persist=false) {
- const layer = $('wallpaperLayer');
- layer.querySelectorAll('img,video').forEach(node => node.remove());
- if (!url) { $('wallpaperPreview').textContent = 'Default animated-ready background'; $('wallpaperPreview').style.backgroundImage=''; return; }
- let media;
- if (kind === 'video') { media = document.createElement('video'); media.autoplay = true; media.loop = true; media.muted = true; media.playsInline = true; media.setAttribute('aria-hidden','true'); }
- else { media = document.createElement('img'); media.alt = ''; }
- media.src = url;
- media.addEventListener('error', () => { $('wallpaperPreview').textContent = 'Could not load media — try a direct image/video URL'; showToast('Wallpaper failed to load. Check the URL, format, or host permissions.'); }, { once: true });
- layer.insertBefore(media, $('wallpaperShade'));
- if (kind === 'video') {
-   media.addEventListener('loadeddata', () => { $('wallpaperPreview').textContent = 'Video wallpaper active'; }, { once: true });
-   const playResult = media.play();
-   if (playResult && typeof playResult.catch === 'function') playResult.catch(() => { media.muted = true; });
- } else {
-   media.addEventListener('load', () => { $('wallpaperPreview').textContent = 'Image / GIF wallpaper active'; }, { once: true });
- }
- $('wallpaperPreview').textContent = kind === 'video' ? 'Loading video wallpaper…' : 'Loading image / GIF…';
- $('wallpaperPreview').style.backgroundImage = kind === 'image' ? `url("${url.replace(/["\\]/g, '')}")` : '';
- if (persist) { try { localStorage.setItem('freemindWallpaper', JSON.stringify({url,kind})); } catch (_) { showToast('Wallpaper applied, but this browser could not save the URL.'); } }
-}
-$('wallpaperFile').addEventListener('change', event => {
- const file = event.target.files && event.target.files[0]; if (!file) return;
- if (wallpaperObjectUrl) URL.revokeObjectURL(wallpaperObjectUrl);
- wallpaperObjectUrl = URL.createObjectURL(file);
- const kind = file.type.startsWith('video/') ? 'video' : 'image';
- setWallpaperMedia(wallpaperObjectUrl, kind, false);
- $('wallpaperUrl').value = '';
- showToast('Custom wallpaper applied for this tab.');
-});
-$('applyWallpaperUrl').addEventListener('click', () => {
- const url = $('wallpaperUrl').value.trim();
- if (!/^https?:\/\//i.test(url)) { showToast('Enter a direct http:// or https:// media URL.'); return; }
- if (wallpaperObjectUrl) { URL.revokeObjectURL(wallpaperObjectUrl); wallpaperObjectUrl = null; }
- setWallpaperMedia(url, $('wallpaperType').value, true); showToast('Wallpaper URL applied.');
-});
-$('clearWallpaper').addEventListener('click', () => {
- if (wallpaperObjectUrl) { URL.revokeObjectURL(wallpaperObjectUrl); wallpaperObjectUrl = null; }
- try { localStorage.removeItem('freemindWallpaper'); } catch (_) {}
- $('wallpaperFile').value = ''; $('wallpaperUrl').value = ''; setWallpaperMedia('', 'image', false); showToast('Wallpaper reset.');
-});
-try { const savedWallpaper = JSON.parse(localStorage.getItem('freemindWallpaper') || 'null'); if (savedWallpaper && /^https?:\/\//i.test(savedWallpaper.url || '') && ['image','video'].includes(savedWallpaper.kind)) { $('wallpaperUrl').value = savedWallpaper.url; $('wallpaperType').value = savedWallpaper.kind; setWallpaperMedia(savedWallpaper.url, savedWallpaper.kind, false); } } catch (_) {}
+// Custom wallpaper controls removed; keep the default gradient background.
 renderMemory();
 renderModelRanking([], false);
 })();</script></body></html>
