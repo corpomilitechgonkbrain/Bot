@@ -235,6 +235,54 @@ pre,code,.code-block{box-shadow:none!important}
  .content{padding-top:22px!important}
 }
 
+
+/* Futuristic desktop layout: independent chat scrolling and a stable settings rail. */
+@media (min-width: 761px){
+  html,body{height:100%;min-height:100%;overflow:hidden!important;overscroll-behavior:none}
+  body{background:radial-gradient(ellipse at 72% -18%,rgba(38,110,92,.16),transparent 42%),#101419!important}
+  .app,#workspaceApp{
+    display:grid!important;grid-template-columns:270px minmax(0,1fr)!important;
+    width:100%;height:100vh;height:100dvh;min-height:0!important;max-height:100vh;max-height:100dvh;
+    overflow:hidden!important;align-items:stretch!important;
+  }
+  #sidebar.sidebar{
+    position:relative!important;inset:auto!important;transform:none!important;visibility:visible!important;
+    display:flex!important;align-self:stretch!important;height:100vh;height:100dvh;min-height:0!important;max-height:none!important;
+    overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+    scrollbar-width:thin;z-index:1!important;transition:none!important;box-shadow:none!important;
+  }
+  #sidebar.sidebar.open{transform:none!important;visibility:visible!important}
+  #sidebarToggle{display:none!important}
+  .sidebar-backdrop,#sidebarBackdrop{display:none!important;pointer-events:none!important}
+  main{
+    display:flex!important;flex-direction:column!important;min-width:0!important;min-height:0!important;
+    height:100vh;height:100dvh;overflow:hidden!important;
+  }
+  .topbar{flex:0 0 auto!important}
+  .content{
+    flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;
+    width:100%!important;max-width:none!important;margin:0!important;
+    padding:18px clamp(20px,3vw,42px) 0!important;
+    overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;
+    scrollbar-width:thin;scroll-behavior:smooth;
+  }
+  #messages{width:100%!important;max-width:980px!important;margin:0 auto 18px!important;}
+  .welcome{margin:12px auto 24px!important;width:100%;max-width:980px}
+  .composer-wrap{position:sticky!important;bottom:0!important;flex:0 0 auto!important;width:100%;max-width:980px;margin:0 auto!important;padding:14px 0 12px!important;z-index:5!important;background:linear-gradient(180deg,transparent,#101419 20%)!important}
+  .composer{box-shadow:none!important;border-color:#354b50!important;background:linear-gradient(145deg,#151e27,#111820)!important}
+  .composer textarea{resize:vertical!important}
+}
+/* restrained futuristic details without floating panels or drop shadows */
+:root{--accent:#80e0bf;--line:#2a3b45}
+.logo{background:linear-gradient(135deg,#a4f5dc,#62cba8)!important;color:#0b1714!important}
+.topbar{background:rgba(18,24,31,.96)!important;border-bottom-color:#2b3d46!important}
+button.primary{background:linear-gradient(110deg,#9af0d0,#65d6b0)!important;border-color:#79d9ba!important;color:#0a1914!important}
+button, .composer, .quick{box-shadow:none!important}
+@media(max-width:760px){
+  /* Keep the existing mobile drawer behavior unchanged. */
+  .content{overflow:visible!important}
+}
+
 </style></head><body class="locked"><div id="wallpaperLayer" aria-hidden="true"><div id="wallpaperShade"></div></div><div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><section class="lock-card"><div class="lock-brand"><div class="lock-logo">✳</div><div><strong>FreeMind AI</strong><small>Android Edition · Secure launch</small></div></div><div class="lock-kicker">Your models. Your control.</div><h1 id="lockTitle">Unlock your<br><span>AI workspace.</span></h1><p class="lock-copy">Enter your own OpenRouter API key to unlock FreeMind AI. The key is checked with OpenRouter, used for your requests, and kept only in this page's memory—not saved to local storage.</p><form id="unlockForm"><div class="lock-field"><label for="unlockProvider">Initial provider</label><select id="unlockProvider"><option value="openrouter">OpenRouter</option><option value="gemini">Google Gemini</option><option value="groq">Groq</option><option value="huggingface">Hugging Face</option><option value="cerebras">Cerebras · free-tier quota</option></select></div><div class="lock-field"><label for="unlockKey" id="unlockKeyLabel">OpenRouter API key</label><input id="unlockKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your provider API key" required></div><button id="unlockBtn" class="primary" type="submit">Connect & Unlock FreeMind AI ↗</button><div id="lockStatus" class="lock-status" role="status" aria-live="polite">The selected provider key is checked before unlocking. Keys stay in page memory only.</div></form><div class="lock-foot"><strong>Privacy note:</strong> This standalone HTML sends your key directly from your browser to OpenRouter when checking access and making requests. For a public website, a secure backend proxy is safer. Free model availability, prices, and usage limits are controlled by providers.</div></section></div><div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div><div class="app" id="workspaceApp" aria-hidden="true"><aside class="sidebar" id="sidebar" aria-label="Workspace settings"><div class="brand"><div class="logo">✳</div><div><h1>FreeMind AI</h1><p>Multi-model workspace</p></div></div><section><p class="section-label">Model router</p><div class="field"><label for="modelSelect">Choose a free model</label><p class="hint">OpenRouter models appear when the live catalog reports $0 text input and output pricing. Other providers expose account-specific catalogs; free quotas and availability vary.</p><select id="modelSelect"><option value="openrouter/free">00 · AUTO · OpenRouter Free Router</option></select></div><div class="field"><label for="apiKey">OpenRouter API key</label><input id="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter your replacement key"></div><p class="hint">Keys stay in this page memory only. Never commit keys to GitHub. Browser apps expose keys during use; a secure backend proxy is safer for public deployments.</p>
 <div class="field"><label for="geminiKey">Google Gemini API key</label><input id="geminiKey" type="password" autocomplete="off" autocapitalize="off" placeholder="Gemini API key"></div>
 <div class="field"><label for="groqKey">Groq API key</label><input id="groqKey" type="password" autocomplete="off" autocapitalize="off" placeholder="Groq API key"></div>
